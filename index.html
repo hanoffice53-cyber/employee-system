@@ -69,7 +69,7 @@
                 <h3 id="modal-room-title" class="text-lg font-black text-emerald-800 flex items-center gap-2">
                     <i class="fa-solid fa-door-open text-emerald-600"></i> <span id="txt-modal-room-heading">အခန်း အသေးစိတ်</span>
                 </h3>
-                <button onclick="closeRoomModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-red-100 text-gray-600 hover:text-red-600 flex items-center justify-center transition">
+                <button type="button" onclick="closeRoomModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-red-100 text-gray-600 hover:text-red-600 flex items-center justify-center transition">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -77,7 +77,7 @@
                 <!-- Members with Large Photos will load here -->
             </div>
             <div class="border-t pt-3 text-center">
-                <button onclick="closeRoomModal()" id="txt-close-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2 rounded-xl text-xs shadow-md transition">
+                <button type="button" onclick="closeRoomModal()" id="txt-close-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2 rounded-xl text-xs shadow-md transition">
                     ပိတ်မည်
                 </button>
             </div>
@@ -99,17 +99,17 @@
         <header class="bg-emerald-800 text-white shadow-md sticky top-0 z-40">
             <div class="max-w-7xl mx-auto px-2.5 sm:px-4 py-2 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1.5 sm:gap-2">
                 <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-0.5">
-                    <button onclick="switchTab('check')" id="nav-check" class="nav-btn bg-emerald-900 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold shadow-sm whitespace-nowrap">စစ်ဆေးရန်</button>
-                    <button onclick="switchTab('rooms')" id="nav-rooms" class="nav-btn bg-emerald-700 hover:bg-emerald-900 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap">အခန်းများ</button>
-                    <button onclick="switchTab('active')" id="nav-active" class="nav-btn bg-emerald-700 hover:bg-emerald-900 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap">လက်ရှိစာရင်း</button>
-                    <button onclick="switchTab('resigned')" id="nav-resigned" class="nav-btn bg-emerald-700 hover:bg-emerald-900 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap">အလုပ်ထွက်</button>
+                    <button type="button" onclick="switchTab('check')" id="nav-check" class="nav-btn bg-emerald-900 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold shadow-sm whitespace-nowrap">စစ်ဆေးရန်</button>
+                    <button type="button" onclick="switchTab('rooms')" id="nav-rooms" class="nav-btn bg-emerald-700 hover:bg-emerald-900 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap">အခန်းများ</button>
+                    <button type="button" onclick="switchTab('active')" id="nav-active" class="nav-btn bg-emerald-700 hover:bg-emerald-900 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap">လက်ရှိစာရင်း</button>
+                    <button type="button" onclick="switchTab('resigned')" id="nav-resigned" class="nav-btn bg-emerald-700 hover:bg-emerald-900 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap">အလုပ်ထွက်</button>
                 </div>
                 <!-- ကြော်ငြာ ပိတ်/ဖွင့် နှင့် ဘာသာစကား ခလုတ်များ (ID ထည့်လျှင် ဖျောက်ရန်) -->
                 <div id="header-action-buttons" class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 flex-nowrap">
-                    <button onclick="toggleTicker()" id="btn-toggle-ad" class="bg-emerald-950 hover:bg-emerald-900 border border-emerald-500 px-2.5 sm:px-3 py-1.5 rounded-xl text-red-400 text-[11px] sm:text-xs font-bold shadow-md flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap flex-1 sm:flex-initial">
+                    <button type="button" onclick="toggleTicker()" id="btn-toggle-ad" class="bg-emerald-950 hover:bg-emerald-900 border border-emerald-500 px-2.5 sm:px-3 py-1.5 rounded-xl text-red-400 text-[11px] sm:text-xs font-bold shadow-md flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap flex-1 sm:flex-initial">
                         <i class="fa-solid fa-bullhorn shrink-0"></i> <span id="ad-toggle-label" class="truncate">ကြော်ငြာ ပိတ်/ဖွင့်</span>
                     </button>
-                    <button onclick="toggleLanguage()" class="bg-emerald-700 hover:bg-emerald-900 px-2.5 sm:px-3 py-1.5 rounded-xl text-white text-[11px] sm:text-xs font-bold shadow-md flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap flex-1 sm:flex-initial">
+                    <button type="button" onclick="toggleLanguage()" class="bg-emerald-700 hover:bg-emerald-900 px-2.5 sm:px-3 py-1.5 rounded-xl text-white text-[11px] sm:text-xs font-bold shadow-md flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap flex-1 sm:flex-initial">
                         <i class="fa-solid fa-globe shrink-0"></i> <span id="lang-label" class="truncate">မြန်မာ / ไทย</span>
                     </button>
                 </div>
@@ -158,8 +158,8 @@
                             <!-- Left Column: Photo (with Inside Color Badge) & Conditional Room Card Preview -->
                             <div class="flex flex-col items-center justify-start space-y-2.5 min-w-0">
                                 <div class="flex flex-col items-center justify-between border-2 border-emerald-500 rounded-xl p-1.5 bg-white w-full h-64 shadow-sm relative overflow-hidden">
-                                    <div class="w-full h-[222px] overflow-hidden rounded-lg bg-gray-100 relative">
-                                        <img id="profile-preview" src="https://via.placeholder.com/300" alt="Photo" onclick="zoomPhoto(this.src)" class="w-full h-full object-cover object-top cursor-pointer hover:opacity-95 transition" title="ဖိနှိပ်၍ ပုံကြီးကြည့်ရန်">
+                                    <div class="w-full h-[222px] overflow-hidden rounded-lg bg-gray-100 relative flex items-center justify-center">
+                                        <img id="profile-preview" src="https://via.placeholder.com/300" alt="Photo" onclick="zoomPhoto(this.src)" onerror="this.onerror=null; this.src='https://via.placeholder.com/300';" class="w-full h-full object-contain object-top cursor-pointer hover:opacity-95 transition" title="ဖိနှိပ်၍ ပုံကြီးကြည့်ရန်">
 
                                         <!-- အရောင်ကို ဓာတ်ပုံအတွင်း ထောင့်စွန်းတွင် ပြသရန် (အရောင်စက်ဝိုင်းတစ်ခုတည်းသာ) -->
                                         <div id="photo-color-badge" class="hidden absolute top-2 right-2 items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm shadow-md border pointer-events-none">
@@ -176,7 +176,7 @@
                                 </div>
                             </div>
 
-                            <!-- Right Column: Info Fields -->
+                            <!-- Right Column: Info Fields (ကျား/မ ဖြုတ်ထားပြီး pakan ကို ROOM အပေါ်တွင် ထည့်ထားသည်) -->
                             <div class="md:col-span-2 space-y-2.5 min-w-0">
                                 <div class="flex border-2 border-emerald-500 rounded-lg overflow-hidden bg-white shadow-sm h-11 min-w-0">
                                     <div id="lbl-card" class="bg-cyan-100 text-cyan-900 text-xs font-bold px-2.5 sm:px-3 flex items-center shrink-0 w-[112px] sm:w-[130px] truncate">ကဒ်နံပါတ် / ID</div>
@@ -200,19 +200,19 @@
                                 </div>
 
                                 <div class="flex border border-gray-300 rounded-lg overflow-hidden bg-white shadow-sm h-11 min-w-0">
-                                    <div id="lbl-gender" class="bg-cyan-100 text-cyan-900 text-xs font-bold px-2.5 sm:px-3 flex items-center shrink-0 w-[112px] sm:w-[130px] truncate">ကျား / မ</div>
-                                    <div class="flex items-center px-1.5 text-gray-400 font-bold text-xs shrink-0">-</div>
-                                    <input type="text" id="gender" class="min-w-0 flex-1 px-2 h-full text-sm focus:outline-none bg-white font-semibold truncate" readonly>
-                                </div>
-
-                                <div class="flex border border-gray-300 rounded-lg overflow-hidden bg-white shadow-sm h-11 min-w-0">
                                     <div id="lbl-dept" class="bg-cyan-100 text-cyan-900 text-xs font-bold px-2.5 sm:px-3 flex items-center shrink-0 w-[112px] sm:w-[130px] truncate">ဌာန</div>
                                     <div class="flex items-center px-1.5 text-gray-400 font-bold text-xs shrink-0">-</div>
                                     <input type="text" id="department" class="min-w-0 flex-1 px-2 h-full text-sm focus:outline-none font-semibold text-gray-800 truncate" readonly>
                                 </div>
 
                                 <div class="flex border border-gray-300 rounded-lg overflow-hidden bg-white shadow-sm h-11 min-w-0">
-                                    <div id="lbl-room" class="bg-cyan-100 text-cyan-900 text-xs font-bold px-2.5 sm:px-3 flex items-center shrink-0 w-[112px] sm:w-[130px] truncate">ROOM (အခန်း)</div>
+                                    <div id="lbl-pakan" class="bg-cyan-100 text-cyan-900 text-xs font-bold px-2.5 sm:px-3 flex items-center shrink-0 w-[112px] sm:w-[130px] truncate">pakan</div>
+                                    <div class="flex items-center px-1.5 text-gray-400 font-bold text-xs shrink-0">-</div>
+                                    <input type="text" id="pakan-no" class="min-w-0 flex-1 px-2 h-full text-sm focus:outline-none font-mono font-bold text-indigo-900 truncate" readonly>
+                                </div>
+
+                                <div class="flex border border-gray-300 rounded-lg overflow-hidden bg-white shadow-sm h-11 min-w-0">
+                                    <div id="lbl-room" class="bg-cyan-100 text-cyan-900 text-xs font-bold px-2.5 sm:px-3 flex items-center shrink-0 w-[112px] sm:w-[130px] truncate">အခန်း</div>
                                     <div class="flex items-center px-1.5 text-gray-400 font-bold text-xs shrink-0">-</div>
                                     <input type="text" id="room-no" class="min-w-0 flex-1 px-2 h-full text-sm focus:outline-none font-bold text-emerald-700 truncate" readonly>
                                 </div>
@@ -228,15 +228,15 @@
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b pb-3 gap-3">
                         <h2 id="txt-grid-title" class="text-lg font-bold text-emerald-800 flex items-center gap-2">
                             <i class="fa-solid fa-table-cells text-emerald-600"></i>
-                            <span>အခန်းများအလိုက် ကြည့်ရှုရန် (Room Grid View)</span>
+                            <span>အခန်းများအလိုက် ကြည့်ရှုရန် </span>
                         </h2>
                         <div class="flex flex-wrap gap-2 text-xs font-bold">
-                            <button onclick="switchRoomTab('A')" id="tab-A" class="room-tab-btn bg-emerald-600 text-white px-3 py-1.5 rounded-lg">Room A</button>
-                            <button onclick="switchRoomTab('B')" id="tab-B" class="room-tab-btn bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg">Room B</button>
-                            <button onclick="switchRoomTab('C')" id="tab-C" class="room-tab-btn bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg">Room C</button>
-                            <button onclick="switchRoomTab('D')" id="tab-D" class="room-tab-btn bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg">Room D</button>
-                            <button onclick="switchRoomTab('E')" id="tab-E" class="room-tab-btn bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg">Room E</button>
-                            <button onclick="switchRoomTab('OTHER')" id="tab-OTHER" class="room-tab-btn bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg">အခြား</button>
+                            <button type="button" onclick="switchRoomTab('A')" id="tab-A" class="room-tab-btn bg-emerald-600 text-white px-3 py-1.5 rounded-lg">Room A</button>
+                            <button type="button" onclick="switchRoomTab('B')" id="tab-B" class="room-tab-btn bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg">Room B</button>
+                            <button type="button" onclick="switchRoomTab('C')" id="tab-C" class="room-tab-btn bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg">Room C</button>
+                            <button type="button" onclick="switchRoomTab('D')" id="tab-D" class="room-tab-btn bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg">Room D</button>
+                            <button type="button" onclick="switchRoomTab('E')" id="tab-E" class="room-tab-btn bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg">Room E</button>
+                            <button type="button" onclick="switchRoomTab('OTHER')" id="tab-OTHER" class="room-tab-btn bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg">အခြား</button>
                         </div>
                     </div>
                     <div id="room-grid-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3"></div>
@@ -252,10 +252,10 @@
                         </h2>
                         <!-- နိုင်ငံအလိုက် စာရင်းခွဲကြည့်ရန် Filter Tabs -->
                         <div class="flex flex-wrap gap-2 text-xs font-bold">
-                            <button onclick="switchActiveNationality('Myanmar')" id="nat-myanmar" class="nat-btn bg-emerald-600 text-white px-3 py-1.5 rounded-lg shadow-sm">မြန်မာ</button>
-                            <button onclick="switchActiveNationality('Cambodia')" id="nat-cambodia" class="nat-btn bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg">ကမ္ဘောဒီးယား</button>
-                            <button onclick="switchActiveNationality('Laos')" id="nat-laos" class="nat-btn bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg">လာအို</button>
-                            <button onclick="switchActiveNationality('Other')" id="nat-other" class="nat-btn bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg">အခြား</button>
+                            <button type="button" onclick="switchActiveNationality('Myanmar')" id="nat-myanmar" class="nat-btn bg-emerald-600 text-white px-3 py-1.5 rounded-lg shadow-sm">မြန်မာ</button>
+                            <button type="button" onclick="switchActiveNationality('Cambodia')" id="nat-cambodia" class="nat-btn bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg">ကမ္ဘောဒီးယား</button>
+                            <button type="button" onclick="switchActiveNationality('Laos')" id="nat-laos" class="nat-btn bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg">လာအို</button>
+                            <button type="button" onclick="switchActiveNationality('Other')" id="nat-other" class="nat-btn bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg">အခြား</button>
                         </div>
                     </div>
                     <div class="overflow-x-auto">
@@ -315,7 +315,7 @@
 
     <!-- JAVASCRIPT -->
     <script>
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyKZabo-_Eg8iSWiEwu0cw0Gmh-shy6E93R5fS2gY1uuSSHjL4Qf93ZxsSMI_fb_9rm/exec";
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw-rl7ObhnxNJfJiE4SQZ6NKzNLYDArO7Uz4j-Nlwwwppb9nmdo_hZDtSAZ4YhFp-Bt/exec";
         const ID_COMPLETE_LENGTH = 5;
 
         const SAFETY_COLOR_MAP = [
@@ -349,8 +349,8 @@
                 lblCardPlaceholder: "ID ၅ လုံး ရိုက်ထည့်ပါ",
                 lblName: "အမည် (မြန်မာ)",
                 lblThaiName: "အမည် (ထိုင်း)",
-                lblGender: "ကျား / မ",
                 lblDept: "ဌာန",
+                lblPakan: "pakan",
                 lblRoom: "အခန်း",
                 gridTitle: "အခန်းများအလိုက် ကြည့်ရှုရန် ",
                 tabOther: "အခြား",
@@ -391,8 +391,8 @@
                 lblCardPlaceholder: "พิมพ์รหัส ID 5 หลัก",
                 lblName: "ชื่อ (เมียนมา)",
                 lblThaiName: "ชื่อ (ภาษาไทย)",
-                lblGender: "เพศ",
                 lblDept: "แผนก",
+                lblPakan: "pakan",
                 lblRoom: "ห้องพัก",
                 gridTitle: "มุมมองผังห้องพัก",
                 tabOther: "อื่นๆ",
@@ -428,6 +428,19 @@
             syncHeaderAndStatsVisibility('');
             loadData();
         });
+
+        function getPakanValue(record) {
+            if (!record || typeof record !== 'object') return '';
+            const direct = record.pakan ?? record.PAKAN ?? record.Pakan ?? record.ประกัน ?? record.พะกัน ?? '';
+            if (String(direct).trim() !== '') return String(direct).trim();
+            for (const [k, v] of Object.entries(record)) {
+                const key = String(k || '').toLowerCase();
+                if ((key.includes('pakan') || key.includes('ประกัน') || key.includes('พะกัน')) && String(v || '').trim() !== '') {
+                    return String(v).trim();
+                }
+            }
+            return '';
+        }
 
         /* အရောင်ကို ဓာတ်ပုံအတွင်း ထောင့်စွန်းတွင် အရောင်စက်ဝိုင်းတစ်ခုတည်းဖြင့် ပြသခြင်း */
         function renderPhotoColorBadge(record) {
@@ -663,8 +676,8 @@
             document.getElementById('card-no').placeholder = t.lblCardPlaceholder;
             document.getElementById('lbl-name').innerText = t.lblName;
             document.getElementById('lbl-thai-name').innerText = t.lblThaiName;
-            document.getElementById('lbl-gender').innerText = t.lblGender;
             document.getElementById('lbl-dept').innerText = t.lblDept;
+            document.getElementById('lbl-pakan').innerText = t.lblPakan;
             document.getElementById('lbl-room').innerText = t.lblRoom;
 
             document.getElementById('txt-grid-title').innerHTML = `<i class="fa-solid fa-table-cells text-emerald-600"></i><span>${t.gridTitle}</span>`;
@@ -714,7 +727,8 @@
 
         async function loadData() {
             try {
-                const res = await fetch(GOOGLE_SCRIPT_URL);
+                const sep = GOOGLE_SCRIPT_URL.includes('?') ? '&' : '?';
+                const res = await fetch(`${GOOGLE_SCRIPT_URL}${sep}_t=${Date.now()}`, { redirect: 'follow' });
                 const payload = await res.json();
 
                 if (Array.isArray(payload)) {
@@ -771,12 +785,14 @@
 
         function formatPhotoUrl(url) {
             if (!url) return 'https://via.placeholder.com/300';
-            const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
-            return match ? `https://lh3.googleusercontent.com/d/${match[1]}` : url;
+            const cleanUrl = String(url).trim();
+            if (cleanUrl.includes('lh3.googleusercontent.com/d/')) return cleanUrl;
+            const match = cleanUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || cleanUrl.match(/id=([a-zA-Z0-9_-]+)/);
+            return match ? `https://lh3.googleusercontent.com/d/${match[1]}` : cleanUrl;
         }
 
         function zoomPhoto(url) {
-            if(!url || url.includes('placeholder')) return;
+            if (!url || url.includes('placeholder')) return;
             hideKeyboard();
             document.getElementById('zoomed-photo').src = url;
             document.getElementById('photo-zoom-modal').classList.remove('hidden');
@@ -808,6 +824,7 @@
                     const gTag = isGirl ? 'ญ' : 'ช';
                     const photo = formatPhotoUrl(m.photo);
                     const nat = getNationality(m);
+                    const pakanVal = getPakanValue(m);
 
                     let natText = t.natMyanmar;
                     if (nat === 'Cambodia') natText = t.natCambodia;
@@ -817,7 +834,7 @@
                     const natBadge = nat === 'Myanmar' ? '' : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${nat === 'Cambodia' ? 'bg-amber-100 text-amber-800' : (nat === 'Laos' ? 'bg-purple-100 text-purple-800' : 'bg-slate-200 text-slate-800')}">${natText}</span>`;
                     return `
                         <div class="flex items-center gap-4 p-3 hover:bg-emerald-50 rounded-xl transition">
-                            <img src="${photo}" onclick="zoomPhoto('${photo}')" class="w-20 h-20 rounded-full object-cover object-top border-4 border-emerald-500 shadow-md shrink-0 cursor-pointer hover:scale-105 transition" title="${t.zoomInstruction}" onerror="this.src='https://via.placeholder.com/300'">
+                            <img src="${photo}" onclick="zoomPhoto('${photo}')" class="w-20 h-20 rounded-full object-cover object-top border-4 border-emerald-500 shadow-md shrink-0 cursor-pointer hover:scale-105 transition" title="${t.zoomInstruction}" onerror="this.onerror=null; this.src='https://via.placeholder.com/300';">
                             <div class="flex-grow">
                                 <div class="flex items-center justify-between">
                                     <div class="flex items-center gap-2">
@@ -828,7 +845,7 @@
                                 </div>
                                 <div class="font-bold text-gray-800 text-base mt-0.5">${m.name || ''}</div>
                                 <div class="text-xs text-blue-900 font-semibold">${m.thaiName || ''}</div>
-                                <div class="text-xs text-gray-500 mt-1">${t.deptLabel}: <span class="font-semibold text-gray-700">${m.department || 'OFFICE'}</span></div>
+                                <div class="text-xs text-gray-500 mt-1">${t.deptLabel}: <span class="font-semibold text-gray-700">${m.department || 'OFFICE'}</span>${pakanVal ? ` · <span class="font-mono text-indigo-800">${t.lblPakan}: ${pakanVal}</span>` : ''}</div>
                             </div>
                         </div>
                     `;
@@ -852,8 +869,8 @@
         function clearEmployeeFields() {
             document.getElementById('person-name').value = '';
             document.getElementById('thai-name').value = '';
-            document.getElementById('gender').value = '';
             document.getElementById('department').value = '';
+            document.getElementById('pakan-no').value = '';
             document.getElementById('room-no').value = '';
             document.getElementById('profile-preview').src = 'https://via.placeholder.com/300';
             hidePhotoColorBadge();
@@ -884,8 +901,8 @@
             if (found) {
                 document.getElementById('person-name').value = found.name || '';
                 document.getElementById('thai-name').value = found.thaiName || '';
-                document.getElementById('gender').value = getGenderText(found);
                 document.getElementById('department').value = found.department || '';
+                document.getElementById('pakan-no').value = getPakanValue(found);
                 document.getElementById('room-no').value = found.roomNo || '';
                 document.getElementById('profile-preview').src = formatPhotoUrl(found.photo);
                 renderPhotoColorBadge(found);
@@ -1070,7 +1087,7 @@
                 const photo = formatPhotoUrl(r.photo);
                 tbody.innerHTML += `
                     <tr>
-                        <td class="p-3"><img src="${photo}" onclick="zoomPhoto('${photo}')" class="w-12 h-12 rounded-full object-cover object-top border shadow-sm cursor-pointer hover:scale-105 transition" title="${translations[currentLang].zoomInstruction}" onerror="this.src='https://via.placeholder.com/300'"></td>
+                        <td class="p-3"><img src="${photo}" onclick="zoomPhoto('${photo}')" class="w-12 h-12 rounded-full object-cover object-top border shadow-sm cursor-pointer hover:scale-105 transition" title="${translations[currentLang].zoomInstruction}" onerror="this.onerror=null; this.src='https://via.placeholder.com/300';"></td>
                         <td class="p-3 font-mono font-bold">${r.cardNo || ''}</td>
                         <td class="p-3 font-semibold">${r.name || ''} <br><span class="text-xs text-blue-800">${r.thaiName || ''}</span></td>
                         <td class="p-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${isGirl ? 'bg-pink-100 text-pink-800' : 'bg-blue-100 text-blue-800'}">${genderTxt}</span></td>
@@ -1099,7 +1116,7 @@
 
                     tbody.innerHTML += `
                         <tr>
-                            <td class="p-3"><img src="${photo}" onclick="zoomPhoto('${photo}')" class="w-12 h-12 rounded-full object-cover object-top border shadow-sm cursor-pointer hover:scale-105 transition" title="${t.zoomInstruction}" onerror="this.src='https://via.placeholder.com/300'"></td>
+                            <td class="p-3"><img src="${photo}" onclick="zoomPhoto('${photo}')" class="w-12 h-12 rounded-full object-cover object-top border shadow-sm cursor-pointer hover:scale-105 transition" title="${t.zoomInstruction}" onerror="this.onerror=null; this.src='https://via.placeholder.com/300';"></td>
                             <td class="p-3 font-mono font-bold text-red-600">${r.cardNo || ''}</td>
                             <td class="p-3 font-semibold text-gray-700">${r.name || ''} <br><span class="text-xs text-red-600">${r.thaiName || ''}</span></td>
                             <td class="p-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${isGirl ? 'bg-pink-100 text-pink-800' : 'bg-blue-100 text-blue-800'}">${genderTxt}</span></td>
