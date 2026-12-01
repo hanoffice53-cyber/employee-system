@@ -140,6 +140,42 @@
                 -6px -6px 13px rgba(255, 255, 255, 0.99);
         }
 
+        .gallery-card-3d {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1.5px solid rgba(226, 232, 240, 0.95);
+            box-shadow:
+                6px 6px 14px rgba(150, 170, 198, 0.25),
+                -6px -6px 14px rgba(255, 255, 255, 0.96),
+                inset 1px 1px 2px rgba(255, 255, 255, 0.98);
+            transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+        }
+
+        .gallery-card-3d:hover {
+            transform: translateY(-2px);
+            border-color: rgba(52, 211, 153, 0.65);
+            box-shadow:
+                9px 9px 18px rgba(150, 170, 198, 0.34),
+                -9px -9px 18px rgba(255, 255, 255, 0.99);
+        }
+
+        .gallery-card-present {
+            border-color: rgba(16, 185, 129, 0.85) !important;
+            background: linear-gradient(180deg, rgba(236, 253, 245, 0.96) 0%, rgba(255, 255, 255, 0.96) 100%);
+            box-shadow:
+                6px 6px 14px rgba(16, 185, 129, 0.18),
+                -6px -6px 14px rgba(255, 255, 255, 0.98),
+                0 0 0 2px rgba(167, 243, 208, 0.45);
+        }
+
+        .gallery-card-absent {
+            border-color: rgba(244, 63, 94, 0.85) !important;
+            background: linear-gradient(180deg, rgba(255, 241, 242, 0.96) 0%, rgba(255, 255, 255, 0.96) 100%);
+            box-shadow:
+                6px 6px 14px rgba(244, 63, 94, 0.16),
+                -6px -6px 14px rgba(255, 255, 255, 0.98),
+                0 0 0 2px rgba(254, 205, 211, 0.5);
+        }
+
         /* အောက်ခြေ စာတမ်းအရှင် (Soft Frosted Neumorphic + စာသားအနီ) */
         .bottom-ticker {
             position: fixed;
@@ -374,13 +410,17 @@
                 </div>
             </div>
 
-            <!-- SECTION 3: ACTIVE RESIDENTS TABLE -->
+            <!-- SECTION 3: ACTIVE RESIDENTS GALLERY, COLOR QUICK PICKER & MEETING ATTENDANCE -->
             <div id="section-active" class="app-section space-y-4 hidden">
-                <div class="neu-shell rounded-[30px] p-5 space-y-4">
-                    <div class="flex flex-col sm:flex-row justify-between items-center border-b border-slate-200/70 pb-3 gap-3">
-                        <h2 id="txt-active-table" class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                            <i class="fa-solid fa-users text-emerald-600"></i> <span>လက်ရှိ နေထိုင်သူများ စာရင်း</span>
-                        </h2>
+                <div class="neu-shell rounded-[30px] p-4 sm:p-5 space-y-4">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-200/70 pb-3 gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <h2 id="txt-active-table" class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-users text-emerald-600"></i> <span>လက်ရှိ နေထိုင်သူများ စာရင်း</span>
+                            </h2>
+                            <span id="active-result-count" class="neu-pill px-2.5 py-0.5 rounded-full text-xs font-extrabold text-emerald-800">0</span>
+                        </div>
+
                         <!-- နိုင်ငံအလိုက် စာရင်းခွဲကြည့်ရန် Filter Tabs -->
                         <div class="flex flex-wrap gap-2 text-xs font-bold">
                             <button type="button" onclick="switchActiveNationality('Myanmar')" id="nat-myanmar" class="nat-btn neu-pill neu-pill-active text-emerald-800 px-3.5 py-1.5 rounded-2xl">မြန်မာ</button>
@@ -389,21 +429,67 @@
                             <button type="button" onclick="switchActiveNationality('Other')" id="nat-other" class="nat-btn neu-pill text-slate-700 px-3.5 py-1.5 rounded-2xl">အခြား</button>
                         </div>
                     </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-sm">
-                            <thead>
-                                <tr class="text-slate-700 border-b border-slate-200/80">
-                                    <th id="th-photo" class="p-3">ဓာတ်ပုံ</th>
-                                    <th id="th-card" class="p-3">ကဒ်နံပါတ်</th>
-                                    <th id="th-name" class="p-3">အမည် (မြန်မာ/ထိုင်း)</th>
-                                    <th id="th-gender" class="p-3">ကျား/မ</th>
-                                    <th id="th-dept" class="p-3">ဌာန</th>
-                                    <th id="th-room" class="p-3">အခန်း</th>
-                                </tr>
-                            </thead>
-                            <tbody id="table-body" class="divide-y divide-slate-200/60"></tbody>
-                        </table>
+
+                    <!-- ကဒ်နံပါတ် (ဥပမာ 301...) / အရောင် / အခန်း / အမည် ရိုက်ထည့်၍ ရှာဖွေရန် အကွက် နှင့် အရောင်ခလုတ်များ -->
+                    <div class="neu-inner-frame rounded-2xl p-3 space-y-2.5">
+                        <div class="neu-row-pill neu-row-pill-active flex items-center rounded-2xl px-3 h-11 gap-2">
+                            <i class="fa-solid fa-magnifying-glass text-emerald-600 text-sm shrink-0"></i>
+                            <input type="text" id="active-filter-input" oninput="handleActiveFilterInput()" autocomplete="off" placeholder="ကဒ်နံပါတ် (ဥပမာ 301)၊ အရောင်၊ အခန်း၊ အမည် ရိုက်ထည့်ပါ..." class="min-w-0 flex-1 bg-transparent text-sm font-bold text-slate-900 focus:outline-none">
+                            <button type="button" onclick="clearActiveFilterInput()" title="ရှင်းရန်" class="text-slate-400 hover:text-rose-600 shrink-0 transition">
+                                <i class="fa-solid fa-circle-xmark text-sm"></i>
+                            </button>
+                        </div>
+
+                        <!-- ထိုင်းစာရိုက်စရာမလိုဘဲ အရောင်နှိပ်၍ တိုက်ရိုက်ရွေးချယ်နိုင်သော ခလုတ်များ -->
+                        <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                            <span id="lbl-quick-color-picker" class="text-[11px] font-extrabold text-slate-600 mr-1">အရောင်နှိပ်ရန်:</span>
+                            <button type="button" onclick="selectQuickColor('เขียว')" id="color-btn-เขียว" class="color-quick-btn neu-pill px-2.5 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 text-slate-800">
+                                <span class="w-3 h-3 rounded-full bg-[#16a34a] border border-black/20"></span>
+                                <span>အစိမ်း</span>
+                            </button>
+                            <button type="button" onclick="selectQuickColor('ฟ้า')" id="color-btn-ฟ้า" class="color-quick-btn neu-pill px-2.5 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 text-slate-800">
+                                <span class="w-3 h-3 rounded-full bg-[#2563eb] border border-black/20"></span>
+                                <span>အပြာ</span>
+                            </button>
+                            <button type="button" onclick="selectQuickColor('ส้ม')" id="color-btn-ส้ม" class="color-quick-btn neu-pill px-2.5 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 text-slate-800">
+                                <span class="w-3 h-3 rounded-full bg-[#f97316] border border-black/20"></span>
+                                <span>လိမ္မော်</span>
+                            </button>
+                            <button type="button" onclick="selectQuickColor('ชมพู')" id="color-btn-ชมพู" class="color-quick-btn neu-pill px-2.5 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 text-slate-800">
+                                <span class="w-3 h-3 rounded-full bg-[#ec4899] border border-black/20"></span>
+                                <span>ပန်းရောင်</span>
+                            </button>
+                            <button type="button" onclick="selectQuickColor('ม่วง')" id="color-btn-ม่วง" class="color-quick-btn neu-pill px-2.5 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 text-slate-800">
+                                <span class="w-3 h-3 rounded-full bg-[#9333ea] border border-black/20"></span>
+                                <span>ခရမ်း</span>
+                            </button>
+                        </div>
+
+                        <div id="active-filter-hint" class="text-[11px] text-slate-500 font-semibold px-1">
+                            ဥပမာ- ကဒ်နံပါတ် 301 ရိုက်ထည့်လျှင် 301 နှင့်စသော နံပါတ်များ ပေါ်လာမည်။ အရောင်ခလုတ်နှိပ်လျှင် သို့မဟုတ် အခန်း/အမည် ရိုက်ထည့်လျှင် အောက်တွင် ပေါ်လာမည်။
+                        </div>
                     </div>
+
+                    <!-- စည်းဝေး တက်ရောက်မှု အမှတ်အသားပြုလုပ်ရန် Summary & Action Bar -->
+                    <div id="attendance-summary-bar" class="neu-card rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                            <span class="text-slate-700"><span id="lbl-att-total">စုစုပေါင်း</span>: <strong id="att-count-total" class="text-slate-900 text-sm">0</strong></span>
+                            <span class="text-emerald-700"><span id="lbl-att-present">လာ</span>: <strong id="att-count-present" class="text-emerald-800 text-sm">0</strong></span>
+                            <span class="text-rose-700"><span id="lbl-att-absent">မလာ</span>: <strong id="att-count-absent" class="text-rose-800 text-sm">0</strong></span>
+                            <span class="text-slate-500"><span id="lbl-att-pending">မမှတ်ရသေး</span>: <strong id="att-count-pending" class="text-slate-700 text-sm">0</strong></span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="copyAttendanceReport()" id="btn-copy-attendance" class="neu-pill px-3 py-1.5 rounded-xl text-emerald-800 text-xs font-extrabold flex items-center gap-1.5">
+                                <i class="fa-solid fa-copy"></i> <span id="txt-copy-attendance">စာရင်းကူးယူရန်</span>
+                            </button>
+                            <button type="button" onclick="resetAttendanceMarks()" id="btn-reset-attendance" class="neu-pill px-3 py-1.5 rounded-xl text-rose-600 text-xs font-extrabold flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate-left"></i> <span id="txt-reset-attendance">ရှင်းလင်းရန်</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Grid (ပုံပါအတိုင်း ဓာတ်ပုံ၊ အောက်ခြေကဒ်နံပါတ် နှင့် လာ/မလာ အမှတ်အသား ခလုတ်များ) -->
+                    <div id="active-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 gap-3"></div>
                 </div>
             </div>
 
@@ -452,17 +538,20 @@
         const ROOMMATE_PAGE_SIZE = 4;          // အများဆုံး ၄ ဦး
 
         const SAFETY_COLOR_MAP = [
-            { keys: ["เขียว", "green"], hex: "#16a34a", name: "บุญส่ง" },
-            { keys: ["ฟ้า", "น้ำเงิน", "blue"], hex: "#2563eb", name: "วินัย" },
-            { keys: ["ส้ม", "orange"], hex: "#f97316", name: "สุริยัน" },
-            { keys: ["ชมพู", "pink"], hex: "#ec4899", name: "กิตติศักดิ์" },
-            { keys: ["ม่วง", "purple"], hex: "#9333ea", name: "จีระวัฒน์" }
+            { keys: ["เขียว", "green", "အစိမ်း", "စိမ်း"], hex: "#16a34a", name: "บุญส่ง", myLabel: "အစိမ်း" },
+            { keys: ["ฟ้า", "น้ำเงิน", "blue", "အပြာ", "ပြာ"], hex: "#2563eb", name: "วินัย", myLabel: "အပြာ" },
+            { keys: ["ส้ม", "orange", "လိမ္မော်"], hex: "#f97316", name: "สุริยัน", myLabel: "လိမ္မော်" },
+            { keys: ["ชมพู", "pink", "ပန်းရောင်", "ပန်း"], hex: "#ec4899", name: "กิตติศักดิ์", myLabel: "ပန်းရောင်" },
+            { keys: ["ม่วง", "purple", "ခရမ်း"], hex: "#9333ea", name: "จีระวัฒน์", myLabel: "ခရမ်း" }
         ];
 
         let residents = [];
         let sheetAnnouncements = { my: "", th: "" };
         let currentRoomTab = 'A';
         let currentActiveNationality = 'Myanmar';
+        let activeFilterQuery = '';
+        let selectedColorKey = '';
+        let meetingAttendance = {}; // { [cardNo]: 'present' | 'absent' }
         let currentLang = localStorage.getItem('app_lang') || 'my';
         let isTickerVisible = localStorage.getItem('ticker_visible') !== 'false';
         let activeModalRoomNo = '';
@@ -494,6 +583,19 @@
                 gridTitle: "အခန်းများအလိုက် ကြည့်ရှုရန် ",
                 tabOther: "အခြား",
                 activeTable: "လက်ရှိ နေထိုင်သူများ စာရင်း",
+                activeFilterPlaceholder: "ကဒ်နံပါတ် (ဥပမာ 301)၊ အရောင်၊ အခန်း၊ အမည် ရိုက်ထည့်ပါ...",
+                activeFilterHint: "ဥပမာ- ကဒ်နံပါတ် 301 ရိုက်ထည့်လျှင် 301 နှင့်စသော နံပါတ်များ ပေါ်လာမည်။ အရောင်ခလုတ်နှိပ်လျှင် သို့မဟုတ် အခန်း/အမည် ရိုက်ထည့်လျှင် အောက်တွင် ပေါ်လာမည်။",
+                quickColorLabel: "အရောင်နှိပ်ရန်:",
+                attTotal: "စုစုပေါင်း",
+                attPresent: "လာ",
+                attAbsent: "မလာ",
+                attPending: "မမှတ်ရသေး",
+                btnMarkPresent: "လာ",
+                btnMarkAbsent: "မလာ",
+                btnCopyAtt: "စာရင်းကူးယူရန်",
+                btnCopiedAtt: "ကူးယူပြီးပါပြီ",
+                btnResetAtt: "ရှင်းလင်းရန်",
+                noActiveMatches: "- ရှာဖွေမှုနှင့် ကိုက်ညီသူ မရှိပါ -",
                 resignedTable: "အလုပ်ထွက်သူများ စာရင်း (သီးသန့်)",
                 thPhoto: "ဓာတ်ပုံ",
                 thCard: "ကဒ်နံပါတ်",
@@ -539,6 +641,19 @@
                 gridTitle: "มุมมองผังห้องพัก",
                 tabOther: "อื่นๆ",
                 activeTable: "รายชื่อผู้พักอาศัยปัจจุบัน",
+                activeFilterPlaceholder: "พิมพ์รหัสบัตร (เช่น 301), สี, ห้อง, ชื่อ...",
+                activeFilterHint: "เช่น พิมพ์ 301 จะแสดงรหัสที่ขึ้นต้นด้วย 301 และหากกดปุ่มสีหรือพิมพ์ห้อง/ชื่อ จะแสดงผลลัพธ์ด้านล่างทันที",
+                quickColorLabel: "เลือกสี:",
+                attTotal: "ทั้งหมด",
+                attPresent: "มา",
+                attAbsent: "ไม่มา",
+                attPending: "ยังไม่ระบุ",
+                btnMarkPresent: "มา",
+                btnMarkAbsent: "ไม่มา",
+                btnCopyAtt: "คัดลอกรายชื่อ",
+                btnCopiedAtt: "คัดลอกแล้ว",
+                btnResetAtt: "ล้างค่า",
+                noActiveMatches: "- ไม่พบข้อมูลที่ตรงกับการค้นหา -",
                 resignedTable: "รายชื่อพนักงานที่ลาออก (แยกต่างหาก)",
                 thPhoto: "รูปถ่าย",
                 thCard: "รหัสบัตร",
@@ -688,7 +803,6 @@
             const slice = currentRoommatesList.slice(startIdx, startIdx + ROOMMATE_PAGE_SIZE);
             const count = slice.length;
 
-            // အရေအတွက်အလိုက် အကွက်ခွဲပုံစံ (၁ ဦး = ၁ ကွက်၊ ၂ ဦး = ၂ ကွက်၊ ၃ ဦး = ၃ ကွက်၊ ၄ ဦး = ၄ ကွက်)
             if (count === 1) {
                 quadEl.className = 'w-full h-full grid grid-cols-1 grid-rows-1 gap-1.5 p-1 bg-slate-200/45';
             } else if (count === 2) {
@@ -706,7 +820,6 @@
                 const safeCard = String(m.cardNo || '').replace(/'/g, "\\'");
                 const isThirdFullRow = (count === 3 && idx === 2);
                 const spanClass = isThirdFullRow ? 'col-span-2' : '';
-                // ၃ ပုံမြောက် (col-span-2) နှင့် ၁ ဦးပုံတို့တွင် မျက်နှာ/ဦးခေါင်း အပြည့်အစုံ ဝင်အောင် object-contain object-top အသုံးပြုထားသည်
                 const imgFitClass = (count === 1 || isThirdFullRow) ? 'object-contain' : 'object-cover';
 
                 return `
@@ -795,7 +908,6 @@
                 r => !checkIsResigned(r) && String(r.roomNo || '').trim().toLowerCase() === roomNo.trim().toLowerCase()
             );
 
-            // ရှာထားသော ဝန်ထမ်းကို ရှေ့ဆုံးထားပြီး ကျန်အခန်းအတူနေသူများကို ဆက်စီထားသည်
             const searchedFirst = sameRoomActive.find(m => String(m.cardNo || '').trim() === currentCardNo);
             const others = sameRoomActive.filter(m => String(m.cardNo || '').trim() !== currentCardNo);
             currentRoommatesList = searchedFirst ? [searchedFirst, ...others] : sameRoomActive;
@@ -958,6 +1070,177 @@
             renderActiveTable();
         }
 
+        function updateColorQuickButtonsUI() {
+            const colorKeys = SAFETY_COLOR_MAP.map(c => c.keys[0]);
+            colorKeys.forEach(key => {
+                const btn = document.getElementById(`color-btn-${key}`);
+                if (!btn) return;
+                if (selectedColorKey === key) {
+                    btn.className = "color-quick-btn neu-pill neu-pill-active px-2.5 py-1 rounded-xl text-xs font-extrabold flex items-center gap-1.5 text-slate-900 ring-2 ring-emerald-500/50";
+                } else {
+                    btn.className = "color-quick-btn neu-pill px-2.5 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 text-slate-800";
+                }
+            });
+        }
+
+        function selectQuickColor(key) {
+            if (selectedColorKey === key) {
+                selectedColorKey = '';
+            } else {
+                selectedColorKey = key;
+            }
+            updateColorQuickButtonsUI();
+            renderActiveTable();
+        }
+
+        function handleActiveFilterInput() {
+            const el = document.getElementById('active-filter-input');
+            activeFilterQuery = el ? String(el.value || '').trim() : '';
+            if (selectedColorKey) {
+                const matched = SAFETY_COLOR_MAP.find(c => c.keys[0] === selectedColorKey);
+                const qLower = activeFilterQuery.toLowerCase();
+                if (!qLower || (matched && !matched.keys.some(k => k.toLowerCase().includes(qLower) || qLower.includes(k.toLowerCase())))) {
+                    selectedColorKey = '';
+                    updateColorQuickButtonsUI();
+                }
+            }
+            renderActiveTable();
+        }
+
+        function clearActiveFilterInput() {
+            const el = document.getElementById('active-filter-input');
+            if (el) {
+                el.value = '';
+                el.focus();
+            }
+            activeFilterQuery = '';
+            selectedColorKey = '';
+            updateColorQuickButtonsUI();
+            renderActiveTable();
+        }
+
+        function matchesActiveSearch(record) {
+            const matchedSafety = getSafetyMatch(record);
+
+            if (selectedColorKey) {
+                const targetColor = SAFETY_COLOR_MAP.find(c => c.keys[0] === selectedColorKey);
+                if (!targetColor) return false;
+                const rawSafety = String(
+                    (record && (record.safetyColor || record.สีSAFETY || record.สี_SAFETY || record.safety)) || ""
+                ).toLowerCase();
+                const hasColor = (matchedSafety && matchedSafety.hex === targetColor.hex) ||
+                    targetColor.keys.some(k => rawSafety.includes(k.toLowerCase()));
+                if (!hasColor) return false;
+            }
+
+            const q = String(activeFilterQuery || '').trim().toLowerCase();
+            if (!q) return true;
+
+            const cardNo = String(record.cardNo || '').trim().toLowerCase();
+            const name = String(record.name || '').toLowerCase();
+            const thaiName = String(record.thaiName || '').toLowerCase();
+            const roomNo = String(record.roomNo || '').toLowerCase();
+            const dept = String(record.department || '').toLowerCase();
+
+            const rawSafety = String(
+                (record && (record.safetyColor || record.สีSAFETY || record.สี_SAFETY || record.safety)) || ""
+            ).toLowerCase();
+            const safetyName = matchedSafety ? String(matchedSafety.name || '').toLowerCase() : '';
+            const safetyKeys = matchedSafety ? matchedSafety.keys.join(' ').toLowerCase() : '';
+
+            const cardMatch = cardNo.startsWith(q) || cardNo.includes(q);
+            const roomMatch = roomNo.includes(q) || roomNo.replace(/\s+/g, '').includes(q.replace(/\s+/g, ''));
+            const nameMatch = name.includes(q) || thaiName.includes(q) || dept.includes(q);
+            const colorMatch = rawSafety.includes(q) || safetyName.includes(q) || safetyKeys.includes(q);
+
+            return cardMatch || roomMatch || nameMatch || colorMatch;
+        }
+
+        function setAttendanceMark(cardNo, status) {
+            const key = String(cardNo || '').trim();
+            if (!key) return;
+            if (meetingAttendance[key] === status) {
+                delete meetingAttendance[key];
+            } else {
+                meetingAttendance[key] = status;
+            }
+            renderActiveTable();
+        }
+
+        function resetAttendanceMarks() {
+            meetingAttendance = {};
+            renderActiveTable();
+        }
+
+        function updateAttendanceSummary(filteredList) {
+            const total = filteredList.length;
+            let present = 0;
+            let absent = 0;
+
+            filteredList.forEach(r => {
+                const status = meetingAttendance[String(r.cardNo || '').trim()];
+                if (status === 'present') present++;
+                else if (status === 'absent') absent++;
+            });
+
+            const pending = Math.max(0, total - present - absent);
+
+            const totalEl = document.getElementById('att-count-total');
+            const presentEl = document.getElementById('att-count-present');
+            const absentEl = document.getElementById('att-count-absent');
+            const pendingEl = document.getElementById('att-count-pending');
+
+            if (totalEl) totalEl.textContent = String(total);
+            if (presentEl) presentEl.textContent = String(present);
+            if (absentEl) absentEl.textContent = String(absent);
+            if (pendingEl) pendingEl.textContent = String(pending);
+        }
+
+        function copyAttendanceReport() {
+            const natList = residents.filter(r => !checkIsResigned(r) && getNationality(r) === currentActiveNationality);
+            const list = (activeFilterQuery || selectedColorKey)
+                ? natList.filter(r => matchesActiveSearch(r))
+                : natList;
+
+            const presentList = list.filter(r => meetingAttendance[String(r.cardNo || '').trim()] === 'present');
+            const absentList = list.filter(r => meetingAttendance[String(r.cardNo || '').trim()] === 'absent');
+
+            const filterLabel = selectedColorKey
+                ? (SAFETY_COLOR_MAP.find(c => c.keys[0] === selectedColorKey)?.myLabel || selectedColorKey)
+                : (activeFilterQuery || currentActiveNationality);
+
+            const lines = [
+                `စည်းဝေးတက်ရောက်မှု (${filterLabel}) - စုစုပေါင်း ${list.length} | လာ ${presentList.length} | မလာ ${absentList.length}`,
+                `✅ လာ (${presentList.length}): ` + (presentList.map(r => `${r.cardNo || ''} ${r.name || ''}`).join(', ') || '-'),
+                `❌ မလာ (${absentList.length}): ` + (absentList.map(r => `${r.cardNo || ''} ${r.name || ''}`).join(', ') || '-')
+            ];
+            const text = lines.join('\n');
+
+            const onCopied = () => {
+                const labelEl = document.getElementById('txt-copy-attendance');
+                if (!labelEl) return;
+                const orig = translations[currentLang].btnCopyAtt;
+                labelEl.textContent = translations[currentLang].btnCopiedAtt;
+                setTimeout(() => { labelEl.textContent = orig; }, 1600);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(onCopied).catch(() => {});
+            }
+        }
+
+        function openEmployeeInCheckTab(cardNo) {
+            const cleanCard = String(cardNo || '').trim();
+            if (!cleanCard) return;
+            switchTab('check');
+            const input = document.getElementById('card-no');
+            if (input) {
+                input.value = cleanCard;
+                searchEmployee(cleanCard);
+                moveCaretToEnd();
+            }
+        }
+
         function toggleLanguage() {
             currentLang = currentLang === 'my' ? 'th' : 'my';
             localStorage.setItem('app_lang', currentLang);
@@ -1013,14 +1296,29 @@
             document.getElementById('tab-OTHER').innerText = t.tabOther;
 
             document.getElementById('txt-active-table').innerHTML = `<i class="fa-solid fa-users text-emerald-600"></i> <span>${t.activeTable}</span>`;
-            document.getElementById('txt-resigned-table').innerHTML = `<i class="fa-solid fa-user-xmark text-rose-500"></i> <span>${t.resignedTable}</span>`;
+            const activeFilterInput = document.getElementById('active-filter-input');
+            if (activeFilterInput) activeFilterInput.placeholder = t.activeFilterPlaceholder;
+            const activeFilterHint = document.getElementById('active-filter-hint');
+            if (activeFilterHint) activeFilterHint.textContent = t.activeFilterHint;
 
-            document.getElementById('th-photo').innerText = t.thPhoto;
-            document.getElementById('th-card').innerText = t.thCard;
-            document.getElementById('th-name').innerText = t.thName;
-            document.getElementById('th-gender').innerText = t.thGender;
-            document.getElementById('th-dept').innerText = t.thDept;
-            document.getElementById('th-room').innerText = t.thRoom;
+            const quickColorLbl = document.getElementById('lbl-quick-color-picker');
+            if (quickColorLbl) quickColorLbl.textContent = t.quickColorLabel;
+
+            const attTotalLbl = document.getElementById('lbl-att-total');
+            const attPresentLbl = document.getElementById('lbl-att-present');
+            const attAbsentLbl = document.getElementById('lbl-att-absent');
+            const attPendingLbl = document.getElementById('lbl-att-pending');
+            const copyAttTxt = document.getElementById('txt-copy-attendance');
+            const resetAttTxt = document.getElementById('txt-reset-attendance');
+
+            if (attTotalLbl) attTotalLbl.textContent = t.attTotal;
+            if (attPresentLbl) attPresentLbl.textContent = t.attPresent;
+            if (attAbsentLbl) attAbsentLbl.textContent = t.attAbsent;
+            if (attPendingLbl) attPendingLbl.textContent = t.attPending;
+            if (copyAttTxt) copyAttTxt.textContent = t.btnCopyAtt;
+            if (resetAttTxt) resetAttTxt.textContent = t.btnResetAtt;
+
+            document.getElementById('txt-resigned-table').innerHTML = `<i class="fa-solid fa-user-xmark text-rose-500"></i> <span>${t.resignedTable}</span>`;
 
             document.getElementById('th-r-photo').innerText = t.thPhoto;
             document.getElementById('th-r-card').innerText = t.thCard;
@@ -1074,6 +1372,9 @@
                 updateStats();
                 if (lastSearchedCard) {
                     searchEmployee(lastSearchedCard);
+                }
+                if (!document.getElementById('section-active').classList.contains('hidden')) {
+                    renderActiveTable();
                 }
             } catch (e) { console.error(e); }
         }
@@ -1420,26 +1721,74 @@
         }
 
         function renderActiveTable() {
-            const tbody = document.getElementById('table-body');
-            tbody.innerHTML = '';
+            const gridEl = document.getElementById('active-gallery-grid');
+            const countEl = document.getElementById('active-result-count');
+            const t = translations[currentLang];
+            if (!gridEl) return;
 
-            const filteredList = residents.filter(r => !checkIsResigned(r) && getNationality(r) === currentActiveNationality);
+            const natList = residents.filter(r => !checkIsResigned(r) && getNationality(r) === currentActiveNationality);
+            const hasFilter = Boolean(activeFilterQuery || selectedColorKey);
+            const filteredList = hasFilter
+                ? natList.filter(r => matchesActiveSearch(r))
+                : natList;
 
-            filteredList.forEach(r => {
-                const genderTxt = getGenderText(r);
-                const isGirl = isFemaleRecord(r);
+            if (countEl) {
+                countEl.textContent = String(filteredList.length);
+            }
+
+            updateAttendanceSummary(filteredList);
+
+            if (filteredList.length === 0) {
+                gridEl.innerHTML = `<div class="col-span-full text-center py-10 text-sm font-bold text-slate-400">${t.noActiveMatches}</div>`;
+                return;
+            }
+
+            gridEl.innerHTML = filteredList.map(r => {
                 const photo = formatPhotoUrl(r.photo);
-                tbody.innerHTML += `
-                    <tr class="hover:bg-white/50 transition">
-                        <td class="p-3"><img src="${photo}" onclick="zoomPhoto('${photo}')" class="w-12 h-12 rounded-full object-cover object-top border-2 border-white shadow-md cursor-pointer hover:scale-105 transition" title="${translations[currentLang].zoomInstruction}" onerror="this.onerror=null; this.src='https://via.placeholder.com/300';"></td>
-                        <td class="p-3 font-mono font-bold text-slate-800">${r.cardNo || ''}</td>
-                        <td class="p-3 font-semibold text-slate-800">${r.name || ''} <br><span class="text-xs text-blue-900">${r.thaiName || ''}</span></td>
-                        <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold shadow-sm ${isGirl ? 'bg-pink-100 text-pink-800' : 'bg-blue-100 text-blue-800'}">${genderTxt}</span></td>
-                        <td class="p-3 font-semibold text-slate-600">${r.department || 'OFFICE'}</td>
-                        <td class="p-3 font-bold text-emerald-700">${r.roomNo || ''}</td>
-                    </tr>
+                const rawCard = String(r.cardNo || '').trim();
+                const safeCard = rawCard.replace(/'/g, "\\'");
+                const safety = getSafetyMatch(r);
+                const dotHtml = safety
+                    ? `<span title="${safety.name || ''}" class="absolute top-1.5 right-1.5 w-3 h-3 rounded-full border border-black/25 bg-white/95 flex items-center justify-center shadow"><span class="w-2 h-2 rounded-full" style="background-color:${safety.hex}"></span></span>`
+                    : '';
+                const roomTag = r.roomNo
+                    ? `<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50/90 px-1.5 py-0.5 rounded-md truncate max-w-[68px]">${r.roomNo}</span>`
+                    : '';
+
+                const attStatus = meetingAttendance[rawCard] || '';
+                const cardStatusClass = attStatus === 'present'
+                    ? 'gallery-card-present'
+                    : (attStatus === 'absent' ? 'gallery-card-absent' : '');
+
+                const presentBtnClass = attStatus === 'present'
+                    ? 'bg-emerald-600 text-white shadow-inner'
+                    : 'neu-pill text-emerald-700';
+                const absentBtnClass = attStatus === 'absent'
+                    ? 'bg-rose-600 text-white shadow-inner'
+                    : 'neu-pill text-rose-600';
+
+                return `
+                    <div class="gallery-card-3d ${cardStatusClass} rounded-2xl p-2 flex flex-col items-center group">
+                        <div onclick="openEmployeeInCheckTab('${safeCard}')" class="w-full aspect-square rounded-xl overflow-hidden bg-slate-100/90 relative flex items-center justify-center border border-slate-200/60 cursor-pointer">
+                            <img src="${photo}" alt="${r.name || r.cardNo || ''}" onclick="event.stopPropagation(); zoomPhoto('${photo}')" onerror="this.onerror=null; this.src='https://via.placeholder.com/300';" class="w-full h-full object-cover object-top group-hover:scale-105 transition">
+                            ${dotHtml}
+                        </div>
+                        <div onclick="openEmployeeInCheckTab('${safeCard}')" class="w-full pt-1.5 px-0.5 flex items-center justify-between gap-1 cursor-pointer">
+                            <span class="font-mono font-extrabold text-xs text-slate-800 truncate">${r.cardNo || ''}</span>
+                            ${roomTag}
+                        </div>
+                        <div onclick="openEmployeeInCheckTab('${safeCard}')" class="w-full text-[11px] font-bold text-slate-600 truncate px-0.5 cursor-pointer">${r.name || r.thaiName || ''}</div>
+                        <div class="w-full pt-1.5 mt-1 border-t border-slate-200/70 grid grid-cols-2 gap-1">
+                            <button type="button" onclick="event.stopPropagation(); setAttendanceMark('${safeCard}', 'present')" class="${presentBtnClass} py-1 rounded-lg text-[10px] font-extrabold flex items-center justify-center gap-0.5 transition">
+                                <i class="fa-solid fa-check"></i><span>${t.btnMarkPresent}</span>
+                            </button>
+                            <button type="button" onclick="event.stopPropagation(); setAttendanceMark('${safeCard}', 'absent')" class="${absentBtnClass} py-1 rounded-lg text-[10px] font-extrabold flex items-center justify-center gap-0.5 transition">
+                                <i class="fa-solid fa-xmark"></i><span>${t.btnMarkAbsent}</span>
+                            </button>
+                        </div>
+                    </div>
                 `;
-            });
+            }).join('');
         }
 
         function renderResignedTable() {
