@@ -14,28 +14,29 @@
     <style>
         :root {
             --neu-bg: #eef2f8;
-            --neu-surface: rgba(247, 250, 255, 0.92);
-            --neu-surface-soft: rgba(242, 246, 252, 0.85);
-            --neu-light: rgba(255, 255, 255, 0.95);
-            --neu-dark: rgba(166, 182, 206, 0.45);
+            --neu-surface: rgba(249, 251, 255, 0.94);
+            --neu-surface-soft: rgba(242, 246, 252, 0.86);
             --neu-shadow-raised:
-                10px 10px 22px rgba(155, 173, 200, 0.36),
-                -10px -10px 22px rgba(255, 255, 255, 0.92),
-                inset 1px 1px 2px rgba(255, 255, 255, 0.95);
+                14px 14px 28px rgba(145, 165, 194, 0.42),
+                -14px -14px 28px rgba(255, 255, 255, 0.96),
+                inset 2px 2px 3px rgba(255, 255, 255, 0.98),
+                inset -2px -2px 4px rgba(178, 194, 218, 0.25);
             --neu-shadow-card:
-                8px 8px 18px rgba(158, 176, 202, 0.32),
-                -8px -8px 18px rgba(255, 255, 255, 0.92),
-                inset 1px 1px 2px rgba(255, 255, 255, 0.9);
+                10px 10px 22px rgba(148, 168, 196, 0.38),
+                -10px -10px 22px rgba(255, 255, 255, 0.95),
+                inset 1.5px 1.5px 3px rgba(255, 255, 255, 0.96),
+                inset -1.5px -1.5px 3px rgba(180, 196, 220, 0.22);
             --neu-shadow-pill:
-                6px 6px 14px rgba(155, 173, 200, 0.34),
-                -6px -6px 14px rgba(255, 255, 255, 0.94),
-                inset 1px 1px 2px rgba(255, 255, 255, 0.95);
+                7px 7px 16px rgba(146, 166, 195, 0.38),
+                -7px -7px 16px rgba(255, 255, 255, 0.97),
+                inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.98),
+                inset -1px -1px 2px rgba(178, 194, 218, 0.22);
             --neu-shadow-inset:
-                inset 4px 4px 9px rgba(164, 180, 205, 0.28),
-                inset -4px -4px 9px rgba(255, 255, 255, 0.9);
+                inset 6px 6px 13px rgba(154, 172, 198, 0.32),
+                inset -6px -6px 13px rgba(255, 255, 255, 0.95);
             --neu-shadow-active:
-                inset 3px 3px 7px rgba(145, 163, 190, 0.36),
-                inset -3px -3px 7px rgba(255, 255, 255, 0.85);
+                inset 4px 4px 9px rgba(140, 160, 188, 0.4),
+                inset -4px -4px 9px rgba(255, 255, 255, 0.9);
         }
 
         html, body {
@@ -44,71 +45,99 @@
             color: #1e293b;
             background-color: var(--neu-bg);
             background-image:
-                radial-gradient(circle at 12% 14%, rgba(165, 214, 255, 0.65) 0%, transparent 46%),
-                radial-gradient(circle at 88% 12%, rgba(214, 196, 255, 0.62) 0%, transparent 48%),
-                radial-gradient(circle at 82% 76%, rgba(255, 198, 224, 0.58) 0%, transparent 48%),
-                radial-gradient(circle at 18% 84%, rgba(167, 243, 224, 0.45) 0%, transparent 46%),
-                linear-gradient(145deg, #e7eef8 0%, #f1eefb 50%, #f8eaf3 100%);
+                radial-gradient(circle at 12% 14%, rgba(165, 214, 255, 0.7) 0%, transparent 46%),
+                radial-gradient(circle at 88% 12%, rgba(214, 196, 255, 0.66) 0%, transparent 48%),
+                radial-gradient(circle at 82% 76%, rgba(255, 198, 224, 0.62) 0%, transparent 48%),
+                radial-gradient(circle at 18% 84%, rgba(167, 243, 224, 0.48) 0%, transparent 46%),
+                linear-gradient(145deg, #e6edf8 0%, #f0edf9 50%, #f8e9f3 100%);
             background-attachment: fixed;
             overflow-anchor: none;
             overscroll-behavior: none;
         }
 
-        /* Soft Neumorphic Surfaces */
+        /* 3D Soft Neumorphic Surfaces */
         .neu-shell {
-            background: rgba(248, 250, 255, 0.72);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.85);
+            background: rgba(248, 250, 255, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
             box-shadow: var(--neu-shadow-raised);
         }
 
         .neu-inner-frame {
-            background: rgba(244, 247, 253, 0.68);
-            border: 1px solid rgba(255, 255, 255, 0.85);
+            background: rgba(243, 247, 253, 0.74);
+            border: 1px solid rgba(255, 255, 255, 0.88);
             box-shadow: var(--neu-shadow-inset);
         }
 
         .neu-card {
             background: var(--neu-surface);
-            border: 1px solid rgba(255, 255, 255, 0.9);
+            border: 1.5px solid rgba(255, 255, 255, 0.94);
             box-shadow: var(--neu-shadow-card);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .neu-pill {
-            background: rgba(249, 251, 255, 0.86);
-            border: 1px solid rgba(255, 255, 255, 0.92);
+            background: rgba(250, 252, 255, 0.9);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
             box-shadow: var(--neu-shadow-pill);
             transition: all 0.18s ease;
         }
 
         .neu-pill:hover {
-            transform: translateY(-1px);
-            background: rgba(255, 255, 255, 0.98);
+            transform: translateY(-1.5px);
+            background: rgba(255, 255, 255, 0.99);
+            box-shadow:
+                9px 9px 18px rgba(145, 165, 194, 0.42),
+                -9px -9px 18px rgba(255, 255, 255, 0.99),
+                inset 1.5px 1.5px 2px rgba(255, 255, 255, 1);
         }
 
         .neu-pill:active,
         .neu-pill-active {
-            transform: translateY(0);
-            background: rgba(235, 242, 252, 0.92);
+            transform: translateY(0.5px);
+            background: rgba(235, 242, 252, 0.94);
             box-shadow: var(--neu-shadow-active);
         }
 
         .neu-row-pill {
-            background: rgba(250, 252, 255, 0.88);
-            border: 1px solid rgba(255, 255, 255, 0.94);
+            background: rgba(251, 253, 255, 0.92);
+            border: 1.5px solid rgba(255, 255, 255, 0.96);
             box-shadow:
-                6px 6px 14px rgba(158, 176, 202, 0.28),
-                -6px -6px 14px rgba(255, 255, 255, 0.95),
-                inset 1px 1px 2px rgba(255, 255, 255, 0.95);
+                7px 7px 16px rgba(150, 170, 198, 0.34),
+                -7px -7px 16px rgba(255, 255, 255, 0.97),
+                inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.98),
+                inset -1px -1px 2px rgba(180, 196, 220, 0.2);
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .neu-row-pill:hover {
+            transform: translateY(-1px);
         }
 
         .neu-row-pill-active {
-            border: 1.5px solid rgba(52, 211, 153, 0.75);
+            border: 1.5px solid rgba(52, 211, 153, 0.8);
             box-shadow:
-                7px 7px 16px rgba(158, 176, 202, 0.34),
-                -7px -7px 16px rgba(255, 255, 255, 0.98),
-                0 0 0 3px rgba(167, 243, 208, 0.35);
+                8px 8px 18px rgba(150, 170, 198, 0.38),
+                -8px -8px 18px rgba(255, 255, 255, 0.99),
+                0 0 0 3px rgba(167, 243, 208, 0.38);
+        }
+
+        .quad-tile-3d {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1.5px solid rgba(255, 255, 255, 0.98);
+            box-shadow:
+                4px 4px 10px rgba(152, 172, 198, 0.32),
+                -4px -4px 10px rgba(255, 255, 255, 0.96),
+                inset 1px 1px 2px rgba(255, 255, 255, 0.98);
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .quad-tile-3d:hover {
+            transform: translateY(-1px);
+            box-shadow:
+                6px 6px 13px rgba(152, 172, 198, 0.38),
+                -6px -6px 13px rgba(255, 255, 255, 0.99);
         }
 
         /* အောက်ခြေ စာတမ်းအရှင် (Soft Frosted Neumorphic + စာသားအနီ) */
@@ -118,18 +147,18 @@
             bottom: 0;
             width: 100%;
             height: 44px;
-            background: rgba(244, 248, 255, 0.86);
+            background: rgba(244, 248, 255, 0.88);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             color: #dc2626;
-            border-top: 1px solid rgba(255, 255, 255, 0.92);
+            border-top: 1.5px solid rgba(255, 255, 255, 0.95);
             overflow: hidden;
             display: flex;
             align-items: center;
             z-index: 45;
             box-shadow:
-                0 -8px 20px rgba(155, 173, 200, 0.26),
-                inset 0 1px 2px rgba(255, 255, 255, 0.95);
+                0 -8px 22px rgba(150, 170, 198, 0.3),
+                inset 0 1.5px 2px rgba(255, 255, 255, 0.96);
         }
 
         .ticker-track {
@@ -191,7 +220,7 @@
     <!-- MAIN APP CONTENT -->
     <div id="app-content" class="min-h-screen flex flex-col">
 
-        <!-- Navigation Menu Bar (Soft Floating Pills) -->
+        <!-- Navigation Menu Bar (Soft Floating 3D Pills) -->
         <header class="sticky top-0 z-40 pt-2.5 pb-1">
             <div class="max-w-7xl mx-auto px-2.5 sm:px-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
                 <div class="flex items-center gap-2 overflow-x-auto py-1 px-0.5">
@@ -201,7 +230,7 @@
                     <button type="button" onclick="switchTab('resigned')" id="nav-resigned" class="nav-btn neu-pill text-slate-700 px-3.5 py-2 rounded-2xl text-[11px] sm:text-xs font-bold whitespace-nowrap">အလုပ်ထွက်</button>
                 </div>
 
-                <!-- ကြော်ငြာ ပိတ်/ဖွင့် နှင့် ဘာသာစကား ခလုတ်များ (ID ထည့်လျှင်လည်း အမြဲဆက်လက်ပြသမည်) -->
+                <!-- ကြော်ငြာ ပိတ်/ဖွင့် နှင့် ဘာသာစကား ခလုတ်များ (ID ထည့်လျှင် ဝန်ထမ်းအချက်အလက်ခေါင်းစဉ်နှင့်အတူ ပျောက်မည်) -->
                 <div id="header-action-buttons" class="flex items-center justify-between sm:justify-end gap-2 flex-nowrap">
                     <button type="button" onclick="toggleTicker()" id="btn-toggle-ad" class="neu-pill px-3.5 py-2 rounded-2xl text-rose-600 text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap flex-1 sm:flex-initial">
                         <i class="fa-solid fa-bullhorn shrink-0"></i> <span id="ad-toggle-label" class="truncate">ကြော်ငြာ ပိတ်/ဖွင့်</span>
@@ -217,7 +246,7 @@
 
             <!-- SECTION 1: CHECK & SEARCH -->
             <div id="section-check" class="app-section space-y-4">
-                <div class="neu-shell rounded-[28px] p-3.5 sm:p-6 max-w-4xl mx-auto space-y-3.5">
+                <div class="neu-shell rounded-[30px] p-3.5 sm:p-6 max-w-4xl mx-auto space-y-3.5">
                     <!-- ခေါင်းစဉ် (ID ထည့်လျှင် ဖျောက်ရန်) -->
                     <div id="search-header-box" class="border-b border-slate-200/70 pb-2.5 flex items-center justify-between">
                         <h2 id="txt-section-search" class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
@@ -252,7 +281,7 @@
 
                     <div class="neu-inner-frame rounded-[24px] p-3 sm:p-5">
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
-                            <!-- Left Column: Single Photo OR 4-in-1 Roommates Grid after 10s -->
+                            <!-- Left Column: Single Photo OR Dynamic 1/2/3/4 Roommates Grid after 10s -->
                             <div class="flex flex-col items-center justify-start space-y-3 min-w-0">
                                 <div class="neu-card flex flex-col items-center justify-between rounded-3xl p-2 w-full h-64 relative overflow-hidden">
                                     <div class="w-full h-[218px] overflow-hidden rounded-2xl bg-slate-100/80 relative flex items-center justify-center shadow-inner">
@@ -267,12 +296,12 @@
                                             </div>
                                         </div>
 
-                                        <!-- 4-in-1 Roommates Simultaneous Grid (Shown after 10 seconds) -->
-                                        <div id="roommates-quad-view" class="hidden w-full h-full grid grid-cols-2 grid-rows-2 gap-1.5 p-1 bg-slate-200/50"></div>
+                                        <!-- Dynamic 1 / 2 / 3 / 4 Roommates Grid (Shown after 10 seconds) -->
+                                        <div id="roommates-quad-view" class="hidden w-full h-full gap-1.5 p-1 bg-slate-200/45"></div>
 
-                                        <!-- Quick Toggle Button between Single Photo & Roommates 4-Grid -->
-                                        <button type="button" id="btn-toggle-photo-mode" onclick="togglePhotoDisplayMode()" class="hidden absolute bottom-2 left-2 z-10 px-2 py-0.5 rounded-full bg-white/90 hover:bg-white text-slate-800 text-[10px] font-extrabold shadow border border-white/90 transition" title="ဓာတ်ပုံ / အခန်းအတူနေ ၄ ဦး ပြောင်းကြည့်ရန်">
-                                            <span id="photo-mode-label">4-GRID</span>
+                                        <!-- Quick Toggle Button between Single Photo & Roommates Grid -->
+                                        <button type="button" id="btn-toggle-photo-mode" onclick="togglePhotoDisplayMode()" class="neu-pill hidden absolute bottom-2 left-2 z-10 px-2.5 py-0.5 rounded-full text-slate-800 text-[10px] font-extrabold transition" title="ဓာတ်ပုံ / အခန်းအတူနေ ပြောင်းကြည့်ရန်">
+                                            <span id="photo-mode-label">အခန်းပုံ</span>
                                         </button>
                                     </div>
                                     <span id="photo-box-footer-label" class="text-[10px] text-slate-400 font-bold tracking-widest pt-1">PHOTO</span>
@@ -326,7 +355,7 @@
 
             <!-- SECTION 2: ROOM GRID VIEW -->
             <div id="section-rooms" class="app-section space-y-4 hidden">
-                <div class="neu-shell rounded-[28px] p-5 space-y-4">
+                <div class="neu-shell rounded-[30px] p-5 space-y-4">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-200/70 pb-3 gap-3">
                         <h2 id="txt-grid-title" class="text-lg font-bold text-slate-800 flex items-center gap-2">
                             <i class="fa-solid fa-table-cells text-emerald-600"></i>
@@ -347,7 +376,7 @@
 
             <!-- SECTION 3: ACTIVE RESIDENTS TABLE -->
             <div id="section-active" class="app-section space-y-4 hidden">
-                <div class="neu-shell rounded-[28px] p-5 space-y-4">
+                <div class="neu-shell rounded-[30px] p-5 space-y-4">
                     <div class="flex flex-col sm:flex-row justify-between items-center border-b border-slate-200/70 pb-3 gap-3">
                         <h2 id="txt-active-table" class="text-lg font-bold text-slate-800 flex items-center gap-2">
                             <i class="fa-solid fa-users text-emerald-600"></i> <span>လက်ရှိ နေထိုင်သူများ စာရင်း</span>
@@ -380,7 +409,7 @@
 
             <!-- SECTION 4: RESIGNED TABLE -->
             <div id="section-resigned" class="app-section space-y-4 hidden">
-                <div class="neu-shell rounded-[28px] p-5">
+                <div class="neu-shell rounded-[30px] p-5">
                     <h2 id="txt-resigned-table" class="text-lg font-bold text-rose-700 mb-4 border-b border-slate-200/70 pb-2.5 flex items-center gap-2">
                         <i class="fa-solid fa-user-xmark text-rose-500"></i> <span>အလုပ်ထွက်သူများ စာရင်း (သီးသန့်)</span>
                     </h2>
@@ -420,7 +449,7 @@
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw-rl7ObhnxNJfJiE4SQZ6NKzNLYDArO7Uz4j-Nlwwwppb9nmdo_hZDtSAZ4YhFp-Bt/exec";
         const ID_COMPLETE_LENGTH = 5;
         const ROOMMATE_SWITCH_DELAY_MS = 10000; // ၁၀ စက္ကန့်
-        const ROOMMATE_PAGE_SIZE = 4;          // တစ်ကွက်တည်း ၄ ဦး တစ်ပြိုင်တည်း
+        const ROOMMATE_PAGE_SIZE = 4;          // အများဆုံး ၄ ဦး
 
         const SAFETY_COLOR_MAP = [
             { keys: ["เขียว", "green"], hex: "#16a34a", name: "บุญส่ง" },
@@ -439,7 +468,7 @@
         let activeModalRoomNo = '';
         let lastSearchedCard = '';
 
-        // 10s Roommates 4-Grid state
+        // 10s Roommates Dynamic Grid state
         let roommateSwitchTimeout = null;
         let roommateCycleInterval = null;
         let currentRoommatesList = [];
@@ -487,9 +516,9 @@
                 boyLabel: "BOY",
                 girlLabel: "GIRL",
                 photoFooterSingle: "PHOTO",
-                photoFooterRoommates: "အခန်းအတူနေ (၄ ဦး)",
+                photoFooterRoommatesFmt: (n) => `အခန်းအတူနေ (${n} ဦး)`,
                 btnShowSingle: "၁ ဦးပုံ",
-                btnShowQuad: "၄ ဦးပုံ",
+                btnShowQuadFmt: (n) => `${n} ဦးပုံ`,
                 announcement: "📢 ကြော်ငြာ - ဝန်ထမ်းနှင့် အခန်း စီမံခန့်ခွဲမှု စနစ်မှ ကြိုဆိုပါသည်။"
             },
             th: {
@@ -532,9 +561,9 @@
                 boyLabel: "BOY",
                 girlLabel: "GIRL",
                 photoFooterSingle: "PHOTO",
-                photoFooterRoommates: "เพื่อนร่วมห้อง (4 คน)",
+                photoFooterRoommatesFmt: (n) => `เพื่อนร่วมห้อง (${n} คน)`,
                 btnShowSingle: "รูปเดียว",
-                btnShowQuad: "4 คน",
+                btnShowQuadFmt: (n) => `${n} คน`,
                 announcement: "📢 ประกาศ - ยินดีต้อนรับสู่ระบบจัดการข้อมูลพนักงานและห้องพัก"
             }
         };
@@ -614,15 +643,31 @@
             }
         }
 
+        function getCurrentSliceCount() {
+            const total = currentRoommatesList.length;
+            if (total === 0) return 0;
+            const totalPages = Math.ceil(total / ROOMMATE_PAGE_SIZE);
+            const safePage = roommatePageIndex % totalPages;
+            const startIdx = safePage * ROOMMATE_PAGE_SIZE;
+            return currentRoommatesList.slice(startIdx, startIdx + ROOMMATE_PAGE_SIZE).length;
+        }
+
         function updatePhotoFooterAndToggleLabel() {
             const t = translations[currentLang];
             const footerEl = document.getElementById('photo-box-footer-label');
             const modeLabelEl = document.getElementById('photo-mode-label');
+            const displayCount = Math.min(currentRoommatesList.length, ROOMMATE_PAGE_SIZE);
+            const activeSliceCount = getCurrentSliceCount() || displayCount;
+
             if (footerEl) {
-                footerEl.textContent = isShowingRoommatesGrid ? t.photoFooterRoommates : t.photoFooterSingle;
+                footerEl.textContent = isShowingRoommatesGrid
+                    ? t.photoFooterRoommatesFmt(activeSliceCount)
+                    : t.photoFooterSingle;
             }
             if (modeLabelEl) {
-                modeLabelEl.textContent = isShowingRoommatesGrid ? t.btnShowSingle : t.btnShowQuad;
+                modeLabelEl.textContent = isShowingRoommatesGrid
+                    ? t.btnShowSingle
+                    : t.btnShowQuadFmt(displayCount);
             }
         }
 
@@ -632,7 +677,8 @@
 
             const total = currentRoommatesList.length;
             if (total === 0) {
-                quadEl.innerHTML = `<div class="col-span-2 row-span-2 flex items-center justify-center text-[11px] font-bold text-slate-400">${translations[currentLang].emptyRoom}</div>`;
+                quadEl.className = 'w-full h-full grid grid-cols-1 grid-rows-1 gap-1.5 p-1 bg-slate-200/45';
+                quadEl.innerHTML = `<div class="flex items-center justify-center text-[11px] font-bold text-slate-400">${translations[currentLang].emptyRoom}</div>`;
                 return;
             }
 
@@ -640,34 +686,44 @@
             const safePage = roommatePageIndex % totalPages;
             const startIdx = safePage * ROOMMATE_PAGE_SIZE;
             const slice = currentRoommatesList.slice(startIdx, startIdx + ROOMMATE_PAGE_SIZE);
+            const count = slice.length;
 
-            // 4-in-1 (2x2) slots so 4 people appear simultaneously in the single photo frame
-            const slots = Array.from({ length: ROOMMATE_PAGE_SIZE }, (_, idx) => slice[idx] || null);
+            // အရေအတွက်အလိုက် အကွက်ခွဲပုံစံ (၁ ဦး = ၁ ကွက်၊ ၂ ဦး = ၂ ကွက်၊ ၃ ဦး = ၃ ကွက်၊ ၄ ဦး = ၄ ကွက်)
+            if (count === 1) {
+                quadEl.className = 'w-full h-full grid grid-cols-1 grid-rows-1 gap-1.5 p-1 bg-slate-200/45';
+            } else if (count === 2) {
+                quadEl.className = 'w-full h-full grid grid-cols-2 grid-rows-1 gap-1.5 p-1 bg-slate-200/45';
+            } else {
+                quadEl.className = 'w-full h-full grid grid-cols-2 grid-rows-2 gap-1.5 p-1 bg-slate-200/45';
+            }
 
-            quadEl.innerHTML = slots.map(m => {
-                if (!m) {
-                    return `<div class="rounded-xl bg-white/45 border border-white/70 flex items-center justify-center text-[10px] text-slate-300 font-bold">—</div>`;
-                }
+            quadEl.innerHTML = slice.map((m, idx) => {
                 const photo = formatPhotoUrl(m.photo);
                 const safety = getSafetyMatch(m);
                 const dotHtml = safety
                     ? `<span class="w-2.5 h-2.5 rounded-full shrink-0 border border-black/20" style="background-color:${safety.hex}"></span>`
                     : '';
                 const safeCard = String(m.cardNo || '').replace(/'/g, "\\'");
+                const isThirdFullRow = (count === 3 && idx === 2);
+                const spanClass = isThirdFullRow ? 'col-span-2' : '';
+                // ၃ ပုံမြောက် (col-span-2) နှင့် ၁ ဦးပုံတို့တွင် မျက်နှာ/ဦးခေါင်း အပြည့်အစုံ ဝင်အောင် object-contain object-top အသုံးပြုထားသည်
+                const imgFitClass = (count === 1 || isThirdFullRow) ? 'object-contain' : 'object-cover';
 
                 return `
-                    <div onclick="focusEmployeeFromQuad('${safeCard}')" class="relative rounded-xl overflow-hidden bg-white/90 border border-white shadow-sm flex flex-col cursor-pointer group">
-                        <div class="flex-1 w-full overflow-hidden bg-slate-100 relative">
-                            <img src="${photo}" alt="${m.name || ''}" onclick="event.stopPropagation(); zoomPhoto('${photo}')" onerror="this.onerror=null; this.src='https://via.placeholder.com/300';" class="w-full h-full object-cover object-top group-hover:scale-105 transition">
-                            ${dotHtml ? `<span class="absolute top-1 right-1 w-3 h-3 rounded-full bg-white/95 flex items-center justify-center shadow">${dotHtml}</span>` : ''}
+                    <div onclick="focusEmployeeFromQuad('${safeCard}')" class="${spanClass} quad-tile-3d relative rounded-xl overflow-hidden flex flex-col cursor-pointer group">
+                        <div class="flex-1 min-h-0 w-full overflow-hidden bg-slate-100/90 relative flex items-center justify-center">
+                            <img src="${photo}" alt="${m.name || ''}" onclick="event.stopPropagation(); zoomPhoto('${photo}')" onerror="this.onerror=null; this.src='https://via.placeholder.com/300';" class="w-full h-full ${imgFitClass} object-top group-hover:scale-105 transition">
+                            ${dotHtml ? `<span class="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-white/95 flex items-center justify-center shadow">${dotHtml}</span>` : ''}
                         </div>
-                        <div class="px-1.5 py-0.5 bg-white/95 border-t border-slate-100 flex items-center justify-between gap-1 text-[10px] leading-tight">
+                        <div class="px-1.5 py-0.5 bg-white/95 border-t border-slate-100 flex items-center justify-between gap-1 text-[10px] leading-tight shrink-0">
                             <span class="font-bold text-slate-800 truncate">${m.name || m.cardNo || ''}</span>
                             <span class="font-mono font-bold text-emerald-700 shrink-0">${m.cardNo || ''}</span>
                         </div>
                     </div>
                 `;
             }).join('');
+
+            updatePhotoFooterAndToggleLabel();
         }
 
         function showRoommatesQuadView() {
@@ -679,10 +735,8 @@
             document.getElementById('single-photo-view').classList.remove('flex');
             const quadEl = document.getElementById('roommates-quad-view');
             quadEl.classList.remove('hidden');
-            quadEl.classList.add('grid');
 
             renderRoommatesQuadPage();
-            updatePhotoFooterAndToggleLabel();
 
             if (roommateCycleInterval) clearInterval(roommateCycleInterval);
             if (currentRoommatesList.length > ROOMMATE_PAGE_SIZE) {
@@ -741,7 +795,7 @@
                 r => !checkIsResigned(r) && String(r.roomNo || '').trim().toLowerCase() === roomNo.trim().toLowerCase()
             );
 
-            // Put the searched employee first, then roommates (up to 4 per grid page)
+            // ရှာထားသော ဝန်ထမ်းကို ရှေ့ဆုံးထားပြီး ကျန်အခန်းအတူနေသူများကို ဆက်စီထားသည်
             const searchedFirst = sameRoomActive.find(m => String(m.cardNo || '').trim() === currentCardNo);
             const others = sameRoomActive.filter(m => String(m.cardNo || '').trim() !== currentCardNo);
             currentRoommatesList = searchedFirst ? [searchedFirst, ...others] : sameRoomActive;
@@ -761,13 +815,17 @@
             const hasId = String(cardValue || '').trim().length > 0;
             const headerBox = document.getElementById('search-header-box');
             const statsBox = document.getElementById('stats-summary-box');
+            const headerActionBtns = document.getElementById('header-action-buttons');
+
             if (headerBox) {
                 headerBox.classList.toggle('hidden', hasId);
             }
             if (statsBox) {
                 statsBox.classList.toggle('hidden', hasId);
             }
-            // Note: #header-action-buttons (ကြော်ငြာပိတ်/ဖွင့် နှင့် ဘာသာစကား) ကို မဖျောက်ပါ၊ အမြဲပြသထားပါသည်
+            if (headerActionBtns) {
+                headerActionBtns.classList.toggle('hidden', hasId);
+            }
         }
 
         function moveCaretToEnd() {
@@ -876,7 +934,11 @@
             document.getElementById(`section-${tabId}`).classList.remove('hidden');
             document.getElementById(`nav-${tabId}`).className = "nav-btn neu-pill neu-pill-active text-slate-900 px-3.5 py-2 rounded-2xl text-[11px] sm:text-xs font-bold whitespace-nowrap";
 
-            syncHeaderAndStatsVisibility(lastSearchedCard);
+            if (tabId === 'check') {
+                syncHeaderAndStatsVisibility(lastSearchedCard);
+            } else {
+                syncHeaderAndStatsVisibility('');
+            }
 
             if (tabId === 'rooms') renderRoomGrid();
             if (tabId === 'active') renderActiveTable();
