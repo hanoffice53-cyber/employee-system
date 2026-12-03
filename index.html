@@ -2,7 +2,9 @@
 <html lang="my" id="html-root">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title id="page-title">ဝန်ထမ်းနှင့် အခန်း စီမံခန့်ခွဲမှု စနစ်</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -13,70 +15,170 @@
 
     <style>
         :root {
-            --glass-bg: rgba(255, 255, 255, 0.44);
-            --glass-bg-strong: rgba(255, 255, 255, 0.64);
-            --glass-bg-soft: rgba(255, 255, 255, 0.32);
-            --glass-border: rgba(255, 255, 255, 0.8);
-            --glass-border-subtle: rgba(255, 255, 255, 0.54);
+            --ease-3d: cubic-bezier(0.22, 1, 0.36, 1);
+            --safe-top: env(safe-area-inset-top, 59px);
+            --safe-bottom: env(safe-area-inset-bottom, 34px);
+            --glass-bg: rgba(255, 255, 255, 0.36);
+            --glass-bg-strong: rgba(255, 255, 255, 0.52);
+            --glass-bg-soft: rgba(255, 255, 255, 0.24);
+            --glass-border: rgba(255, 255, 255, 0.92);
+            --glass-border-subtle: rgba(255, 255, 255, 0.72);
+            --ink-dark: #0f172a;
             --glass-shadow:
                 0 14px 34px rgba(15, 23, 42, 0.08),
-                0 2px 8px rgba(56, 189, 248, 0.08),
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
-                inset 0 -1px 2px rgba(148, 163, 184, 0.16);
+                0 2px 8px rgba(56, 189, 248, 0.1),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+                inset 0 -1px 2px rgba(148, 163, 184, 0.14);
             --glass-shadow-sm:
                 0 8px 20px rgba(15, 23, 42, 0.06),
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.94),
-                inset 0 -1px 2px rgba(148, 163, 184, 0.14);
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+                inset 0 -1px 2px rgba(148, 163, 184, 0.12);
             --glass-shadow-active:
-                0 6px 16px rgba(14, 165, 233, 0.16),
-                inset 0 2px 6px rgba(255, 255, 255, 0.96),
-                inset 0 0 0 1.5px rgba(52, 211, 153, 0.55);
+                0 6px 16px rgba(14, 165, 233, 0.18),
+                inset 0 2px 6px rgba(255, 255, 255, 0.98),
+                inset 0 0 0 1.5px rgba(52, 211, 153, 0.65);
         }
 
         html, body {
             font-family: 'Padauk', 'Sarabun', sans-serif;
             min-height: 100vh;
-            color: #1e293b;
-            background-color: #e8eef8;
+            min-height: 100dvh;
+            color: var(--ink-dark);
+            background-color: #e6effb;
             background-image:
-                radial-gradient(circle at 12% 14%, rgba(125, 211, 252, 0.65) 0%, transparent 45%),
-                radial-gradient(circle at 88% 12%, rgba(196, 181, 253, 0.62) 0%, transparent 46%),
-                radial-gradient(circle at 82% 78%, rgba(249, 168, 212, 0.52) 0%, transparent 46%),
-                radial-gradient(circle at 18% 84%, rgba(110, 231, 183, 0.45) 0%, transparent 45%),
-                linear-gradient(145deg, #e2ecfa 0%, #ede8fb 50%, #f6e7f2 100%);
+                radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.45) 0%, transparent 48%),
+                radial-gradient(circle at 84% 22%, rgba(167, 139, 250, 0.42) 0%, transparent 50%),
+                radial-gradient(circle at 50% 85%, rgba(45, 212, 191, 0.36) 0%, transparent 55%),
+                linear-gradient(155deg, #e2eefc 0%, #ebe6fb 52%, #f7e8f4 100%);
             background-attachment: fixed;
             overflow-anchor: none;
             overscroll-behavior: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        /* Liquid Glass Surfaces */
+        /* =========================================================
+           1. အမှားတုန်ခါမှု (Error Shake) & အက်အဝင် တုန်ခါမှု Keyframes
+           ========================================================= */
+        @keyframes error-shake-3d {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+            14% { transform: translate3d(-11px, 2px, 0) rotate(-1.2deg); }
+            28% { transform: translate3d(11px, -2px, 0) rotate(1.2deg); }
+            42% { transform: translate3d(-9px, 1px, 0) rotate(-0.9deg); }
+            56% { transform: translate3d(9px, -1px, 0) rotate(0.9deg); }
+            70% { transform: translate3d(-5px, 0, 0) rotate(-0.4deg); }
+            84% { transform: translate3d(5px, 0, 0) rotate(0.4deg); }
+        }
+
+        @keyframes entry-vibrate-pulse {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            20% { transform: translate3d(-3px, 2px, 0) scale(1.004); }
+            40% { transform: translate3d(3px, -2px, 0) scale(1.006); }
+            60% { transform: translate3d(-2px, -1px, 0) scale(1.003); }
+            80% { transform: translate3d(2px, 1px, 0) scale(1.002); }
+        }
+
+        .is-vibrating-entry {
+            animation: entry-vibrate-pulse 0.55s var(--ease-3d) 2;
+        }
+
+        .is-error-shake {
+            animation: error-shake-3d 0.52s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        .error-flash-border {
+            box-shadow: inset 0 0 0 3px rgba(239, 68, 68, 0.72), inset 0 0 48px rgba(239, 68, 68, 0.25) !important;
+        }
+
+        /* =========================================================
+           2. မျက်နှာပြင်တစ်ခုလုံး Liquid Glass Water Full Film
+           ========================================================= */
+        #liquid-glass-water-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 25;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.12) 0%, rgba(186, 230, 253, 0.1) 65%, rgba(255, 255, 255, 0.18) 100%);
+            overflow: hidden;
+        }
+
+        /* ထိတွေ့သည့်နေရာ / မီးလင်းသည့်နေရာတွင် ရေပြင်လှိုင်း + မီးအလင်းစက် */
+        .water-ripple-wave {
+            position: absolute;
+            border-radius: 9999px;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0.15);
+            opacity: 0.95;
+            border: 2.5px solid rgba(255, 255, 255, 0.95);
+            background: radial-gradient(
+                circle,
+                rgba(255, 255, 255, 0.85) 0%,
+                rgba(125, 211, 252, 0.42) 38%,
+                rgba(167, 139, 250, 0.16) 68%,
+                transparent 100%
+            );
+            box-shadow:
+                0 0 28px rgba(255, 255, 255, 0.92),
+                0 0 52px rgba(56, 189, 248, 0.55),
+                inset 0 0 18px rgba(255, 255, 255, 0.95);
+            animation: water-ripple-expand 1.05s var(--ease-3d) forwards;
+        }
+
+        .water-ripple-wave.is-error-wave {
+            border-color: rgba(248, 113, 113, 0.95);
+            background: radial-gradient(
+                circle,
+                rgba(254, 226, 226, 0.9) 0%,
+                rgba(239, 68, 68, 0.42) 45%,
+                transparent 100%
+            );
+            box-shadow:
+                0 0 32px rgba(239, 68, 68, 0.75),
+                inset 0 0 20px rgba(254, 202, 202, 0.95);
+        }
+
+        @keyframes water-ripple-expand {
+            0% {
+                transform: translate(-50%, -50%) scale(0.12);
+                opacity: 1;
+            }
+            55% {
+                opacity: 0.72;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(2.85);
+                opacity: 0;
+            }
+        }
+
+        /* ကြည်လင်သော Liquid Glass ဘောင်များ (အတွင်းမှ စာများ ရှင်းလင်းစွာ မြင်ရစေရန်) */
         .neu-shell {
             background: var(--glass-bg);
-            backdrop-filter: blur(22px) saturate(165%);
-            -webkit-backdrop-filter: blur(22px) saturate(165%);
+            backdrop-filter: blur(18px) saturate(165%);
+            -webkit-backdrop-filter: blur(18px) saturate(165%);
             border: 1.5px solid var(--glass-border);
             box-shadow: var(--glass-shadow);
         }
 
         .neu-inner-frame {
             background: var(--glass-bg-soft);
-            backdrop-filter: blur(18px) saturate(155%);
-            -webkit-backdrop-filter: blur(18px) saturate(155%);
+            backdrop-filter: blur(14px) saturate(155%);
+            -webkit-backdrop-filter: blur(14px) saturate(155%);
             border: 1.5px solid var(--glass-border-subtle);
-            box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.65), inset 0 -2px 8px rgba(148, 163, 184, 0.12);
+            box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.7), inset 0 -2px 8px rgba(148, 163, 184, 0.12);
         }
 
         .neu-card {
             background: var(--glass-bg-strong);
-            backdrop-filter: blur(20px) saturate(165%);
-            -webkit-backdrop-filter: blur(20px) saturate(165%);
+            backdrop-filter: blur(16px) saturate(165%);
+            -webkit-backdrop-filter: blur(16px) saturate(165%);
             border: 1.5px solid var(--glass-border);
             box-shadow: var(--glass-shadow-sm);
             transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
 
         .neu-pill {
-            background: var(--glass-bg-strong);
+            background: rgba(255, 255, 255, 0.66);
             backdrop-filter: blur(16px) saturate(160%);
             -webkit-backdrop-filter: blur(16px) saturate(160%);
             border: 1.5px solid var(--glass-border);
@@ -86,10 +188,10 @@
 
         .neu-pill:hover {
             transform: translateY(-1.5px);
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.82);
             box-shadow:
                 0 10px 24px rgba(15, 23, 42, 0.09),
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
         }
 
         .neu-pill:active,
@@ -100,9 +202,9 @@
         }
 
         .neu-row-pill {
-            background: rgba(255, 255, 255, 0.68);
-            backdrop-filter: blur(18px) saturate(160%);
-            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            background: rgba(255, 255, 255, 0.56);
+            backdrop-filter: blur(16px) saturate(160%);
+            -webkit-backdrop-filter: blur(16px) saturate(160%);
             border: 1.5px solid var(--glass-border);
             box-shadow: var(--glass-shadow-sm);
             transition: transform 0.16s ease, box-shadow 0.16s ease;
@@ -110,19 +212,18 @@
 
         .neu-row-pill:hover {
             transform: translateY(-1px);
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.72);
         }
 
         .neu-row-pill-active {
-            border: 1.5px solid rgba(52, 211, 153, 0.82);
-            background: rgba(255, 255, 255, 0.82);
+            border: 1.5px solid rgba(52, 211, 153, 0.85);
+            background: rgba(255, 255, 255, 0.76);
             box-shadow:
                 0 8px 22px rgba(16, 185, 129, 0.14),
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
                 0 0 0 3px rgba(167, 243, 208, 0.35);
         }
 
-        /* ၂ စက္ကန့် ဖိနှိပ်နေစဉ် အကွက်အတွင်း ညွှန်ပြမည့် Progress Bar */
         .roommate-row-item {
             position: relative;
             overflow: hidden;
@@ -145,7 +246,7 @@
         }
 
         .quad-tile-3d {
-            background: rgba(255, 255, 255, 0.72);
+            background: rgba(255, 255, 255, 0.64);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border: 1.5px solid var(--glass-border);
@@ -155,11 +256,11 @@
 
         .quad-tile-3d:hover {
             transform: translateY(-1px);
-            background: rgba(255, 255, 255, 0.86);
+            background: rgba(255, 255, 255, 0.82);
         }
 
         .gallery-card-3d {
-            background: rgba(255, 255, 255, 0.68);
+            background: rgba(255, 255, 255, 0.6);
             backdrop-filter: blur(16px) saturate(155%);
             -webkit-backdrop-filter: blur(16px) saturate(155%);
             border: 1.5px solid var(--glass-border);
@@ -169,21 +270,21 @@
 
         .gallery-card-3d:hover {
             transform: translateY(-2px);
-            background: rgba(255, 255, 255, 0.82);
+            background: rgba(255, 255, 255, 0.78);
             border-color: rgba(52, 211, 153, 0.75);
         }
 
         .gallery-card-present {
             border-color: rgba(16, 185, 129, 0.88) !important;
-            background: linear-gradient(180deg, rgba(209, 250, 229, 0.72) 0%, rgba(255, 255, 255, 0.78) 100%);
+            background: linear-gradient(180deg, rgba(209, 250, 229, 0.68) 0%, rgba(255, 255, 255, 0.72) 100%);
         }
 
         .gallery-card-absent {
             border-color: rgba(244, 63, 94, 0.88) !important;
-            background: linear-gradient(180deg, rgba(255, 228, 230, 0.72) 0%, rgba(255, 255, 255, 0.78) 100%);
+            background: linear-gradient(180deg, rgba(255, 228, 230, 0.68) 0%, rgba(255, 255, 255, 0.72) 100%);
         }
 
-        /* မီးသီးပုံနှင့် မီးအလင်းရောင် (စစ်ဆေးရန် နှိပ်ထားလျှင် မီးလင်း / ကျန်နေရာနှိပ်လျှင် မီးပိတ်) */
+        /* မီးသီးအလင်း (စစ်ဆေးရန် နှိပ်ထားလျှင် မီးလင်းရန်၊ ကျန်နေရာနှိပ်လျှင် မီးပိတ်ရန်) */
         .bulb-glow-wrap {
             position: relative;
             display: inline-flex;
@@ -193,7 +294,7 @@
             height: 34px;
             border-radius: 9999px;
             background: rgba(255, 255, 255, 0.55);
-            border: 1.5px solid rgba(255, 255, 255, 0.8);
+            border: 1.5px solid rgba(255, 255, 255, 0.88);
             transition: all 0.25s ease;
         }
 
@@ -230,7 +331,6 @@
             }
         }
 
-        /* နှိပ်သည့်နေရာကို ပြသပေးမည့် Tap Indicator */
         .tap-indicator-ring {
             position: fixed;
             width: 44px;
@@ -257,153 +357,296 @@
             }
         }
 
-        /* Splash / Loading Intro Overlay */
-        #app-loading-splash {
+        /* =========================================================
+           3. iPhone 17 Full-Screen 3D Doorway Entry (အက်အဝင်)
+           ========================================================= */
+        #iphone17-door-splash {
             position: fixed;
             inset: 0;
-            z-index: 90;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            z-index: 9999;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 1.25rem;
+            justify-content: space-between;
+            padding: calc(var(--safe-top) + 12px) 18px calc(var(--safe-bottom) + 16px);
+            perspective: 1800px;
+            overflow: hidden;
             background:
-                radial-gradient(circle at 20% 20%, rgba(125, 211, 252, 0.72) 0%, transparent 48%),
-                radial-gradient(circle at 80% 20%, rgba(196, 181, 253, 0.68) 0%, transparent 48%),
-                radial-gradient(circle at 50% 85%, rgba(254, 240, 138, 0.45) 0%, transparent 55%),
-                linear-gradient(150deg, rgba(226, 236, 250, 0.92) 0%, rgba(237, 232, 251, 0.92) 55%, rgba(246, 231, 242, 0.92) 100%);
-            backdrop-filter: blur(24px) saturate(165%);
-            -webkit-backdrop-filter: blur(24px) saturate(165%);
-            transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s ease;
+                radial-gradient(circle at 18% 16%, rgba(56, 189, 248, 0.45) 0%, transparent 48%),
+                radial-gradient(circle at 84% 20%, rgba(167, 139, 250, 0.45) 0%, transparent 48%),
+                radial-gradient(circle at 50% 85%, rgba(52, 211, 153, 0.34) 0%, transparent 55%),
+                linear-gradient(155deg, #e4eefc 0%, #ede7fb 52%, #f8e8f4 100%);
+            transition: opacity 0.6s ease, transform 0.85s var(--ease-3d), visibility 0.6s ease;
         }
 
-        #app-loading-splash.splash-exit {
+        #iphone17-door-splash.is-entered {
             opacity: 0;
-            transform: scale(1.03);
+            transform: scale(1.14);
             visibility: hidden;
             pointer-events: none;
         }
 
-        .carrier-stage {
-            position: relative;
-            width: 310px;
-            height: 220px;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            overflow: visible;
-        }
-
-        .carrier-person-bag {
-            display: flex;
-            align-items: flex-end;
-            gap: 8px;
-            animation: person-walk-and-drop 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        @keyframes person-walk-and-drop {
-            0% {
-                transform: translateX(-110px) translateY(0px);
-                opacity: 0.4;
-            }
-            55% {
-                transform: translateX(0px) translateY(0px);
-                opacity: 1;
-            }
-            75% {
-                transform: translateX(0px) translateY(5px);
-            }
-            100% {
-                transform: translateX(0px) translateY(0px);
-                opacity: 1;
-            }
-        }
-
-        .bag-drop-anim {
-            animation: bag-settle 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        @keyframes bag-settle {
-            0%, 55% {
-                transform: translateY(-6px) rotate(-4deg);
-            }
-            78% {
-                transform: translateY(4px) rotate(2deg);
-            }
-            100% {
-                transform: translateY(0px) rotate(0deg);
-            }
-        }
-
-        .flying-country-tag {
+        .full-door-backdrop {
             position: absolute;
-            bottom: 34px;
-            padding: 5px 12px;
+            inset: 0;
+            z-index: 1;
+            background:
+                radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.98) 0%, rgba(186, 230, 253, 0.85) 38%, rgba(129, 140, 248, 0.72) 72%, rgba(30, 27, 75, 0.92) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .portal-light-ring {
+            width: min(300px, 76vw);
+            aspect-ratio: 1 / 1;
             border-radius: 9999px;
-            font-size: 12px;
-            font-weight: 800;
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(12px);
-            border: 1.5px solid rgba(255, 255, 255, 0.95);
-            box-shadow:
-                0 10px 22px rgba(15, 23, 42, 0.14),
-                0 0 14px rgba(250, 204, 21, 0.45);
-            opacity: 0;
+            border: 2px solid rgba(255, 255, 255, 0.88);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(56, 189, 248, 0.25) 65%, transparent 100%);
+            box-shadow: 0 0 95px rgba(56, 189, 248, 0.6), inset 0 0 45px rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 44px;
+            transform: scale(0.88);
+            transition: transform 0.95s var(--ease-3d);
+        }
+
+        #iphone17-door-splash.is-open .portal-light-ring {
+            transform: scale(1.22) translateZ(90px);
+        }
+
+        .fullscreen-door-left,
+        .fullscreen-door-right {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            width: 50vw;
+            height: 100vh;
+            height: 100dvh;
+            z-index: 4;
+            background:
+                linear-gradient(165deg, rgba(255, 255, 255, 0.8) 0%, rgba(224, 242, 254, 0.58) 52%, rgba(237, 233, 254, 0.72) 100%);
+            backdrop-filter: blur(24px) saturate(165%);
+            -webkit-backdrop-filter: blur(24px) saturate(165%);
+            border-top: 1.5px solid var(--glass-border);
+            border-bottom: 1.5px solid var(--glass-border);
+            transition: transform 1.05s var(--ease-3d), opacity 0.75s ease;
             pointer-events: none;
         }
 
-        .splash-loaded .fly-myanmar {
-            animation: fly-up-myanmar 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+        .fullscreen-door-left {
+            left: 0;
+            border-right: 1.5px solid rgba(255, 255, 255, 0.92);
+            transform-origin: left center;
         }
 
-        .splash-loaded .fly-cambodia {
-            animation: fly-up-cambodia 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+        .fullscreen-door-right {
+            right: 0;
+            border-left: 1.5px solid rgba(255, 255, 255, 0.92);
+            transform-origin: right center;
         }
 
-        .splash-loaded .fly-laos {
-            animation: fly-up-laos 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.31s forwards;
+        .door-panel-groove {
+            position: absolute;
+            top: calc(var(--safe-top) + 64px);
+            bottom: calc(var(--safe-bottom) + 96px);
+            left: 16px;
+            right: 16px;
+            border-radius: 28px;
+            border: 1.5px solid rgba(255, 255, 255, 0.78);
+            pointer-events: none;
         }
 
-        @keyframes fly-up-myanmar {
-            0% {
-                opacity: 0;
-                transform: translate(-18px, 10px) scale(0.7);
-            }
-            25% {
-                opacity: 1;
-            }
-            100% {
-                opacity: 0;
-                transform: translate(-85px, -165px) scale(1.06);
-            }
+        .door-handle-bar {
+            position: absolute;
+            top: 50%;
+            width: 6px;
+            height: 64px;
+            margin-top: -32px;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
         }
 
-        @keyframes fly-up-cambodia {
-            0% {
-                opacity: 0;
-                transform: translate(12px, 10px) scale(0.7);
-            }
-            25% {
-                opacity: 1;
-            }
-            100% {
-                opacity: 0;
-                transform: translate(75px, -175px) scale(1.06);
-            }
+        .fullscreen-door-left .door-handle-bar { right: 12px; }
+        .fullscreen-door-right .door-handle-bar { left: 12px; }
+
+        #iphone17-door-splash.is-open .fullscreen-door-left {
+            transform: perspective(1600px) rotateY(-92deg) translateX(-12%);
+            opacity: 0.25;
         }
 
-        @keyframes fly-up-laos {
-            0% {
-                opacity: 0;
-                transform: translate(-4px, 10px) scale(0.7);
-            }
-            25% {
-                opacity: 1;
-            }
-            100% {
-                opacity: 0;
-                transform: translate(-10px, -200px) scale(1.08);
-            }
+        #iphone17-door-splash.is-open .fullscreen-door-right {
+            transform: perspective(1600px) rotateY(92deg) translateX(12%);
+            opacity: 0.25;
+        }
+
+        .iphone17-top-pill {
+            position: relative;
+            z-index: 20;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 18px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid var(--glass-border);
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1), inset 0 1.5px 1px #ffffff;
+            color: var(--ink-dark);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .status-led {
+            width: 9px;
+            height: 9px;
+            border-radius: 9999px;
+            background: #10b981;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.85);
+        }
+
+        .flags-3d-stage {
+            position: relative;
+            z-index: 15;
+            width: 100%;
+            max-width: 390px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            transform-style: preserve-3d;
+        }
+
+        .flag-data-card {
+            width: min(320px, 86vw);
+            padding: 12px 16px;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(255, 255, 255, 0.98);
+            box-shadow: 0 18px 36px rgba(15, 23, 42, 0.14), inset 0 1.5px 1px #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            opacity: 0;
+            transform: translateZ(-120px) scale(0.75) translateY(24px);
+            transition: transform 0.95s var(--ease-3d), opacity 0.65s ease;
+        }
+
+        .flag-left-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-svg-frame {
+            width: 44px;
+            height: 30px;
+            border-radius: 7px;
+            overflow: hidden;
+            border: 1.5px solid rgba(15, 23, 42, 0.14);
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.15);
+            flex-shrink: 0;
+            background: #ffffff;
+        }
+
+        .flag-svg-frame svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .flag-country-name {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--ink-dark);
+            line-height: 1.25;
+        }
+
+        .flag-sub-tag {
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .flag-pill-badge {
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+
+        .badge-mm { background: #d1fae5; color: #065f46; }
+        .badge-kh { background: #fef3c7; color: #92400e; }
+        .badge-la { background: #ede9fe; color: #5b21b6; }
+
+        #iphone17-door-splash.is-open .card-mm {
+            opacity: 1;
+            transition-delay: 0.08s;
+            transform: translateZ(120px) scale(1.03) rotate(-2deg);
+        }
+
+        #iphone17-door-splash.is-open .card-kh {
+            opacity: 1;
+            transition-delay: 0.18s;
+            transform: translateZ(145px) scale(1.05) rotate(2deg);
+        }
+
+        #iphone17-door-splash.is-open .card-la {
+            opacity: 1;
+            transition-delay: 0.28s;
+            transform: translateZ(125px) scale(1.03) rotate(-1.5deg);
+        }
+
+        .iphone17-bottom-card {
+            position: relative;
+            z-index: 20;
+            width: min(350px, 90vw);
+            padding: 14px 18px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1.5px solid var(--glass-border);
+            box-shadow: 0 18px 38px rgba(15, 23, 42, 0.12), inset 0 1.5px 1px #ffffff;
+            text-align: center;
+        }
+
+        .iphone17-status-text {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink-dark);
+            margin-bottom: 10px;
+        }
+
+        .iphone17-progress-track {
+            width: 100%;
+            height: 7px;
+            border-radius: 9999px;
+            background: rgba(148, 163, 184, 0.25);
+            overflow: hidden;
+        }
+
+        .iphone17-progress-bar {
+            width: 34%;
+            height: 100%;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #0ea5e9, #10b981, #8b5cf6);
+            transition: width 0.65s var(--ease-3d);
+        }
+
+        #iphone17-door-splash.is-open .iphone17-progress-bar {
+            width: 100%;
         }
 
         /* အောက်ခြေ စာတမ်းအရှင် (Liquid Glass + စာသားအနီ) */
@@ -417,14 +660,14 @@
             backdrop-filter: blur(20px) saturate(165%);
             -webkit-backdrop-filter: blur(20px) saturate(165%);
             color: #dc2626;
-            border-top: 1.5px solid rgba(255, 255, 255, 0.85);
+            border-top: 1.5px solid rgba(255, 255, 255, 0.9);
             overflow: hidden;
             display: flex;
             align-items: center;
             z-index: 45;
             box-shadow:
                 0 -8px 24px rgba(15, 23, 42, 0.08),
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.9);
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
         }
 
         .ticker-track {
@@ -442,53 +685,104 @@
         }
 
         @keyframes ticker-scroll {
-            0% {
-                transform: translateX(0%);
-            }
-            100% {
-                transform: translateX(-100%);
-            }
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
         }
     </style>
 </head>
-<body class="min-h-screen text-slate-800 flex flex-col pb-14">
+<body class="min-h-screen text-slate-900 flex flex-col pb-14">
 
-    <!-- SPLASH / LOADING OVERLAY -->
-    <div id="app-loading-splash" aria-live="polite">
-        <div class="neu-shell rounded-[32px] p-6 max-w-sm w-full flex flex-col items-center text-center space-y-4">
-            <div class="flex items-center gap-2">
-                <span class="bulb-glow-wrap bulb-is-lit">
-                    <i class="fa-solid fa-lightbulb text-lg bulb-icon-glow"></i>
-                </span>
-                <span id="splash-system-title" class="text-sm font-black text-slate-800">ဝန်ထမ်းနှင့် အခန်း စီမံခန့်ခွဲမှု စနစ်</span>
-            </div>
+    <!-- အတွင်းပိုင်း မျက်နှာပြင်တစ်ခုလုံး Liquid Glass Water Full Layer -->
+    <div id="liquid-glass-water-overlay" aria-hidden="true"></div>
 
-            <div class="carrier-stage">
-                <span class="flying-country-tag fly-myanmar text-emerald-800">🇲🇲 <span id="fly-lbl-my">မြန်မာ</span></span>
-                <span class="flying-country-tag fly-cambodia text-amber-800">🇰🇭 <span id="fly-lbl-kh">ကမ္ဘောဒီးယား</span></span>
-                <span class="flying-country-tag fly-laos text-purple-800">🇱🇦 <span id="fly-lbl-la">လာအို</span></span>
+    <!-- iPhone 17 Full-Screen 3D Doorway Entry (အက်အဝင်) -->
+    <div id="iphone17-door-splash" role="status" aria-live="polite">
+        <div class="full-door-backdrop">
+            <div class="portal-light-ring">🏢</div>
+        </div>
 
-                <div class="carrier-person-bag">
-                    <div class="flex flex-col items-center text-slate-700">
-                        <div class="w-9 h-9 rounded-full bg-sky-100/90 border-2 border-white shadow flex items-center justify-center text-sky-700">
-                            <i class="fa-solid fa-user text-base"></i>
-                        </div>
-                        <div class="w-10 h-12 rounded-t-2xl rounded-b-lg bg-slate-700 text-white flex items-center justify-center shadow mt-0.5">
-                            <i class="fa-solid fa-person-walking text-base"></i>
-                        </div>
+        <div class="fullscreen-door-left">
+            <div class="door-panel-groove"></div>
+            <div class="door-handle-bar"></div>
+        </div>
+        <div class="fullscreen-door-right">
+            <div class="door-panel-groove"></div>
+            <div class="door-handle-bar"></div>
+        </div>
+
+        <div class="iphone17-top-pill">
+            <span class="status-led"></span>
+            <span id="splash-system-title">ဝန်ထမ်းနှင့် အခန်း စီမံခန့်ခွဲမှု စနစ်</span>
+        </div>
+
+        <div class="flags-3d-stage">
+            <div class="flag-data-card card-mm">
+                <div class="flag-left-group">
+                    <div class="flag-svg-frame" aria-label="Myanmar Flag">
+                        <svg viewBox="0 0 900 600">
+                            <rect width="900" height="200" y="0" fill="#FECB00" />
+                            <rect width="900" height="200" y="200" fill="#34B233" />
+                            <rect width="900" height="200" y="400" fill="#EA2839" />
+                            <polygon fill="#FFFFFF" points="450,115 496,255 645,255 524,342 570,482 450,395 330,482 376,342 255,255 404,255" transform="translate(0, 12) scale(0.92)" />
+                        </svg>
                     </div>
-
-                    <div class="bag-drop-anim neu-card w-14 h-12 rounded-2xl flex flex-col items-center justify-center text-amber-600 border-2 border-amber-300/80 mb-0.5">
-                        <i class="fa-solid fa-briefcase text-xl"></i>
+                    <div>
+                        <div class="flag-country-name" id="splash-card-mm">မြန်မာ ဝန်ထမ်းဒေတာ</div>
+                        <div class="flag-sub-tag">Myanmar Workforce</div>
                     </div>
                 </div>
+                <span class="flag-pill-badge badge-mm">READY</span>
             </div>
 
-            <div class="space-y-1">
-                <p id="splash-status-text" class="text-xs font-extrabold text-slate-700">ဒေတာ ဆွဲယူနေပါသည်... ခေတ္တစောင့်ပါ</p>
-                <div class="w-44 h-1.5 rounded-full bg-white/70 overflow-hidden mx-auto">
-                    <div id="splash-progress-bar" class="h-full w-2/3 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-emerald-500 animate-pulse"></div>
+            <div class="flag-data-card card-kh">
+                <div class="flag-left-group">
+                    <div class="flag-svg-frame" aria-label="Cambodia Flag">
+                        <svg viewBox="0 0 900 600">
+                            <rect width="900" height="150" y="0" fill="#032EA1" />
+                            <rect width="900" height="300" y="150" fill="#E00025" />
+                            <rect width="900" height="150" y="450" fill="#032EA1" />
+                            <g fill="#FFFFFF">
+                                <rect x="295" y="340" width="310" height="60" rx="6" />
+                                <rect x="330" y="275" width="75" height="65" rx="4" />
+                                <rect x="495" y="275" width="75" height="65" rx="4" />
+                                <rect x="405" y="235" width="90" height="105" rx="4" />
+                                <polygon points="450,185 422,235 478,235" />
+                                <polygon points="367,238 345,275 390,275" />
+                                <polygon points="532,238 510,275 555,275" />
+                            </g>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flag-country-name" id="splash-card-kh">ကမ္ဘောဒီးယား ဝန်ထမ်းဒေတာ</div>
+                        <div class="flag-sub-tag">Cambodia Workforce</div>
+                    </div>
                 </div>
+                <span class="flag-pill-badge badge-kh">READY</span>
+            </div>
+
+            <div class="flag-data-card card-la">
+                <div class="flag-left-group">
+                    <div class="flag-svg-frame" aria-label="Laos Flag">
+                        <svg viewBox="0 0 900 600">
+                            <rect width="900" height="150" y="0" fill="#CE1126" />
+                            <rect width="900" height="300" y="150" fill="#002868" />
+                            <rect width="900" height="150" y="450" fill="#CE1126" />
+                            <circle cx="450" cy="300" r="105" fill="#FFFFFF" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flag-country-name" id="splash-card-la">လာအို ဝန်ထမ်းဒေတာ</div>
+                        <div class="flag-sub-tag">Laos Workforce</div>
+                    </div>
+                </div>
+                <span class="flag-pill-badge badge-la">READY</span>
+            </div>
+        </div>
+
+        <div class="iphone17-bottom-card">
+            <div id="iphone17-status-text" class="iphone17-status-text">ဝန်ထမ်းဒေတာများ ဆွဲယူနေပါသည်...</div>
+            <div class="iphone17-progress-track">
+                <div class="iphone17-progress-bar"></div>
             </div>
         </div>
     </div>
@@ -550,7 +844,7 @@
     </div>
 
     <!-- MAIN APP CONTENT -->
-    <div id="app-content" class="min-h-screen flex flex-col">
+    <div id="app-content" class="min-h-screen flex flex-col relative z-10">
 
         <!-- Navigation Menu Bar -->
         <header class="sticky top-0 z-40 pt-2.5 pb-1">
@@ -615,7 +909,7 @@
                             <!-- Left Column -->
                             <div class="flex flex-col items-center justify-start space-y-3 min-w-0">
                                 <div class="neu-card flex flex-col items-center justify-between rounded-3xl p-2 w-full h-64 relative overflow-hidden">
-                                    <div class="w-full h-[218px] overflow-hidden rounded-2xl bg-white/40 relative flex items-center justify-center shadow-inner">
+                                    <div class="w-full h-[218px] overflow-hidden rounded-2xl bg-white/35 relative flex items-center justify-center shadow-inner">
                                         <div id="single-photo-view" class="w-full h-full relative flex items-center justify-center">
                                             <img id="profile-preview" src="https://via.placeholder.com/300" alt="Photo" onclick="zoomPhoto(this.src)" onerror="this.onerror=null; this.src='https://via.placeholder.com/300';" class="w-full h-full object-contain object-top cursor-pointer hover:opacity-95 transition" title="ဖိနှိပ်၍ ပုံကြီးကြည့်ရန်">
 
@@ -627,7 +921,7 @@
 
                                         <div id="roommates-quad-view" class="hidden w-full h-full gap-1.5 p-1 bg-white/25"></div>
                                     </div>
-                                    <span id="photo-box-footer-label" class="text-[10px] text-slate-500 font-bold tracking-widest pt-1">PHOTO</span>
+                                    <span id="photo-box-footer-label" class="text-[10px] text-slate-600 font-bold tracking-widest pt-1">PHOTO</span>
                                 </div>
 
                                 <div id="room-card-preview" class="neu-card w-full rounded-3xl overflow-hidden hidden flex-col p-1.5">
@@ -640,35 +934,35 @@
                             <div class="md:col-span-2 space-y-3 min-w-0">
                                 <div class="neu-row-pill neu-row-pill-active flex items-center rounded-2xl overflow-hidden h-12 min-w-0 px-2">
                                     <div id="lbl-card" class="text-slate-800 text-xs font-extrabold px-2 sm:px-3 flex items-center shrink-0 w-[112px] sm:w-[130px] truncate">ကဒ်နံပါတ် / ID</div>
-                                    <div class="flex items-center px-1 text-slate-400 font-bold text-xs shrink-0">-</div>
+                                    <div class="flex items-center px-1 text-slate-500 font-bold text-xs shrink-0">-</div>
                                     <input type="tel" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" maxlength="5" id="card-no" autocomplete="off" onclick="moveCaretToEnd()" onfocus="moveCaretToEnd()" oninput="handleCardInput()" onkeydown="handleCardKeydown(event)" placeholder="ID ၅ လုံး ရိုက်ထည့်ပါ" class="min-w-0 flex-1 px-2 h-full bg-transparent text-base focus:outline-none font-mono font-extrabold text-slate-900">
-                                    <button type="button" onclick="clearCardInput()" title="ရှင်းရန်" class="px-2 text-slate-400 hover:text-rose-600 flex items-center justify-center shrink-0 transition">
+                                    <button type="button" onclick="clearCardInput()" title="ရှင်းရန်" class="px-2 text-slate-500 hover:text-rose-600 flex items-center justify-center shrink-0 transition">
                                         <i class="fa-solid fa-circle-xmark text-sm"></i>
                                     </button>
                                 </div>
 
                                 <div class="neu-row-pill flex items-center rounded-2xl overflow-hidden h-12 min-w-0 px-2">
-                                    <div id="lbl-name" class="text-slate-700 text-xs font-bold px-2 sm:px-3 flex items-center shrink-0 w-[112px] sm:w-[130px] truncate">အမည် (မြန်မာ)</div>
-                                    <div class="flex items-center px-1 text-slate-400 font-bold text-xs shrink-0">-</div>
-                                    <input type="text" id="person-name" class="min-w-0 flex-1 px-2 h-full bg-transparent text-sm focus:outline-none font-bold text-slate-800 truncate" readonly>
+                                    <div id="lbl-name" class="text-slate-800 text-xs font-bold px-2 sm:px-3 flex items-center shrink-0 w-[112px] sm:w-[130px] truncate">အမည် (မြန်မာ)</div>
+                                    <div class="flex items-center px-1 text-slate-500 font-bold text-xs shrink-0">-</div>
+                                    <input type="text" id="person-name" class="min-w-0 flex-1 px-2 h-full bg-transparent text-sm focus:outline-none font-bold text-slate-900 truncate" readonly>
                                 </div>
 
                                 <div class="neu-row-pill flex items-center rounded-2xl overflow-hidden h-12 min-w-0 px-2">
-                                    <div id="lbl-thai-name" class="text-slate-700 text-xs font-bold px-2 sm:px-3 flex items-center shrink-0 w-[112px] sm:w-[130px] truncate">အမည် (ထိုင်း)</div>
-                                    <div class="flex items-center px-1 text-slate-400 font-bold text-xs shrink-0">-</div>
-                                    <input type="text" id="thai-name" class="min-w-0 flex-1 px-2 h-full bg-transparent text-sm focus:outline-none font-bold text-blue-900 truncate" readonly>
+                                    <div id="lbl-thai-name" class="text-slate-800 text-xs font-bold px-2 sm:px-3 flex items-center shrink-0 w-[112px] sm:w-[130px] truncate">အမည် (ထိုင်း)</div>
+                                    <div class="flex items-center px-1 text-slate-500 font-bold text-xs shrink-0">-</div>
+                                    <input type="text" id="thai-name" class="min-w-0 flex-1 px-2 h-full bg-transparent text-sm focus:outline-none font-bold text-blue-950 truncate" readonly>
                                 </div>
 
                                 <div class="neu-row-pill flex items-center rounded-2xl overflow-hidden h-12 min-w-0 px-2">
-                                    <div id="lbl-dept" class="text-slate-700 text-xs font-bold px-2 sm:px-3 flex items-center shrink-0 w-[112px] sm:w-[130px] truncate">ဌာန</div>
-                                    <div class="flex items-center px-1 text-slate-400 font-bold text-xs shrink-0">-</div>
-                                    <input type="text" id="department" class="min-w-0 flex-1 px-2 h-full bg-transparent text-sm focus:outline-none font-bold text-slate-800 truncate" readonly>
+                                    <div id="lbl-dept" class="text-slate-800 text-xs font-bold px-2 sm:px-3 flex items-center shrink-0 w-[112px] sm:w-[130px] truncate">ဌာန</div>
+                                    <div class="flex items-center px-1 text-slate-500 font-bold text-xs shrink-0">-</div>
+                                    <input type="text" id="department" class="min-w-0 flex-1 px-2 h-full bg-transparent text-sm focus:outline-none font-bold text-slate-900 truncate" readonly>
                                 </div>
 
                                 <div class="neu-row-pill flex items-center rounded-2xl overflow-hidden h-12 min-w-0 px-2">
-                                    <div id="lbl-pakan" class="text-slate-700 text-xs font-bold px-2 sm:px-3 flex items-center shrink-0 w-[112px] sm:w-[130px] truncate">pakan</div>
-                                    <div class="flex items-center px-1 text-slate-400 font-bold text-xs shrink-0">-</div>
-                                    <input type="text" id="pakan-no" class="min-w-0 flex-1 px-2 h-full bg-transparent text-sm focus:outline-none font-mono font-bold text-indigo-900 truncate" readonly>
+                                    <div id="lbl-pakan" class="text-slate-800 text-xs font-bold px-2 sm:px-3 flex items-center shrink-0 w-[112px] sm:w-[130px] truncate">pakan</div>
+                                    <div class="flex items-center px-1 text-slate-500 font-bold text-xs shrink-0">-</div>
+                                    <input type="text" id="pakan-no" class="min-w-0 flex-1 px-2 h-full bg-transparent text-sm focus:outline-none font-mono font-bold text-indigo-950 truncate" readonly>
                                 </div>
                             </div>
                         </div>
@@ -814,13 +1108,11 @@
         </button>
     </div>
 
-    <!-- JAVASCRIPT -->
-    <script>
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw-rl7ObhnxNJfJiE4SQZ6NKzNLYDArO7Uz4j-Nlwwwppb9nmdo_hZDtSAZ4YhFp-Bt/exec";
+    <script>const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw-rl7ObhnxNJfJiE4SQZ6NKzNLYDArO7Uz4j-Nlwwwppb9nmdo_hZDtSAZ4YhFp-Bt/exec";
         const ID_COMPLETE_LENGTH = 5;
-        const ROOMMATE_SWITCH_DELAY_MS = 10000; // ၁၀ စက္ကန့်
-        const ROOMMATE_PAGE_SIZE = 4;          // အများဆုံး ၄ ဦး
-        const LONG_PRESS_DURATION_MS = 2000;  // ၂ စက္ကန့် ဖိနှိပ်ထားလျှင် ပုံကြီးပြသရန်
+        const ROOMMATE_SWITCH_DELAY_MS = 10000;
+        const ROOMMATE_PAGE_SIZE = 4;
+        const LONG_PRESS_DURATION_MS = 2000;
 
         const SAFETY_COLOR_MAP = [
             { keys: ["เขียว", "green", "အစိမ်း", "စိမ်း"], hex: "#16a34a", name: "บุญส่ง", myLabel: "အစိမ်း" },
@@ -844,17 +1136,102 @@
         let lastSearchedCard = '';
         let hasExitedSplash = false;
 
-        // 10s Roommates Dynamic Grid state
         let roommateSwitchTimeout = null;
         let roommateCycleInterval = null;
         let currentRoommatesList = [];
         let roommatePageIndex = 0;
         let isShowingRoommatesGrid = false;
 
-        // ၂ စက္ကန့် ဖိနှိပ်မှု (Long-Press) state
         let longPressTimer = null;
         let longPressRaf = null;
         let longPressTriggered = false;
+
+        /* =========================================================
+           Liquid Glass Water Full + iPhone 17 3D Doorway System
+           ========================================================= */
+        const LiquidWaterSystem = (() => {
+            const overlayEl = document.getElementById("liquid-glass-water-overlay");
+            const splashEl = document.getElementById("iphone17-door-splash");
+            const splashStatusEl = document.getElementById("iphone17-status-text");
+            const appContentEl = document.getElementById("app-content");
+
+            let opened = false;
+            let entered = false;
+
+            function vibrateDevice(pattern = [25, 30, 25]) {
+                if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+                    try {
+                        navigator.vibrate(pattern);
+                    } catch (_) {}
+                }
+            }
+
+            function spawnWaterRipple(x, y, options = {}) {
+                if (!overlayEl) return;
+                const { size = 128, isError = false } = options;
+                const wave = document.createElement("span");
+                wave.className = "water-ripple-wave" + (isError ? " is-error-wave" : "");
+                wave.style.left = `${x}px`;
+                wave.style.top = `${y}px`;
+                wave.style.width = `${size}px`;
+                wave.style.height = `${size}px`;
+                overlayEl.appendChild(wave);
+
+                wave.addEventListener("animationend", () => {
+                    wave.remove();
+                }, { once: true });
+            }
+
+            function triggerError(x = window.innerWidth * 0.5, y = window.innerHeight * 0.45) {
+                vibrateDevice([65, 40, 65, 40, 80]);
+
+                const targetEl = (splashEl && !splashEl.classList.contains("is-entered")) ? splashEl : appContentEl;
+                if (targetEl) {
+                    targetEl.classList.remove("is-error-shake");
+                    void targetEl.offsetWidth;
+                    targetEl.classList.add("is-error-shake");
+                    setTimeout(() => targetEl.classList.remove("is-error-shake"), 560);
+                }
+
+                if (appContentEl) {
+                    appContentEl.classList.add("error-flash-border");
+                    setTimeout(() => appContentEl.classList.remove("error-flash-border"), 650);
+                }
+
+                spawnWaterRipple(x, y, { size: 150, isError: true });
+                setTimeout(() => spawnWaterRipple(x, y, { size: 110, isError: true }), 140);
+            }
+
+            function openDoor(msg = translations[currentLang].splashDoorOpening) {
+                if (opened || !splashEl) return;
+                opened = true;
+                if (splashStatusEl) splashStatusEl.textContent = msg;
+                splashEl.classList.add("is-open");
+                splashEl.classList.add("is-vibrating-entry");
+                vibrateDevice([30, 25, 40]);
+                setTimeout(() => splashEl.classList.remove("is-vibrating-entry"), 1150);
+            }
+
+            function enterApp(afterOpenMs = 950) {
+                if (entered || !splashEl) return;
+                openDoor();
+                entered = true;
+                hasExitedSplash = true;
+                setTimeout(() => {
+                    splashEl.classList.add("is-entered");
+                    vibrateDevice(25);
+                    spawnWaterRipple(window.innerWidth * 0.5, window.innerHeight * 0.46, { size: 165 });
+                }, afterOpenMs);
+            }
+
+            return {
+                openDoor,
+                enterApp,
+                triggerError,
+                spawnWaterRipple,
+                vibrateDevice
+            };
+        })();
 
         const translations = {
             my: {
@@ -866,8 +1243,11 @@
                 adShow: "ဖွင့်ရန်",
                 adHide: "ပိတ်ရန်",
                 sectionSearch: "ဝန်ထမ်း အချက်အလက် ကြည့်ရှုရန်",
-                splashLoading: "ဒေတာ ဆွဲယူနေပါသည်... ခေတ္တစောင့်ပါ",
-                splashEntering: "ဒေတာ ရရှိပါပြီ... အက်ထဲသို့ ဝင်ရောက်နေပါသည်",
+                splashLoading: "ဝန်ထမ်းဒေတာများ ဆွဲယူနေပါသည်...",
+                splashDoorOpening: "တံခါးပွင့်ပါပြီ... နိုင်ငံအလိုက် ဒေတာများ ဝင်ရောက်နေပါသည်",
+                splashCardMm: "မြန်မာ ဝန်ထမ်းဒေတာ",
+                splashCardKh: "ကမ္ဘောဒီးယား ဝန်ထမ်းဒေတာ",
+                splashCardLa: "လာအို ဝန်ထမ်းဒေတာ",
                 lblCard: "ကဒ်နံပါတ် / ID",
                 lblCardPlaceholder: "ID ၅ လုံး ရိုက်ထည့်ပါ",
                 lblName: "အမည် (မြန်မာ)",
@@ -925,8 +1305,11 @@
                 adShow: "เปิดประกาศ",
                 adHide: "ปิดประกาศ",
                 sectionSearch: "ตรวจสอบข้อมูลพนักงาน",
-                splashLoading: "กำลังโหลดข้อมูล... กรุณารอสักครู่",
-                splashEntering: "โหลดข้อมูลสำเร็จ... กำลังเข้าสู่ระบบ",
+                splashLoading: "กำลังโหลดข้อมูลพนักงาน...",
+                splashDoorOpening: "เปิดประตูแล้ว... กำลังเข้าสู่ข้อมูลแต่ละประเทศ",
+                splashCardMm: "ข้อมูลพนักงานเมียนมา",
+                splashCardKh: "ข้อมูลพนักงานกัมพูชา",
+                splashCardLa: "ข้อมูลพนักงานลาว",
                 lblCard: "รหัสบัตร / ID",
                 lblCardPlaceholder: "พิมพ์รหัส ID 5 หลัก",
                 lblName: "ชื่อ (เมียนมา)",
@@ -977,7 +1360,7 @@
             }
         };
 
-        /* နှိပ်သည့်နေရာကို မီးအလင်းစက်ဝိုင်းဖြင့် ပြသခြင်း */
+        /* မျက်နှာပြင်ပေါ် ထိတွေ့သည့်နေရာတွင် ရေပြင်ထိတွေ့သလို လှိုင်းထစေခြင်း */
         document.addEventListener('pointerdown', (e) => {
             const ring = document.createElement('span');
             ring.className = 'tap-indicator-ring';
@@ -985,9 +1368,11 @@
             ring.style.top = `${e.clientY}px`;
             document.body.appendChild(ring);
             setTimeout(() => ring.remove(), 580);
+
+            LiquidWaterSystem.spawnWaterRipple(e.clientX, e.clientY, { size: 132 });
         }, { passive: true });
 
-        /* မီးသီးအား စစ်ဆေးရန် နှိပ်ထားလျှင် မီးလင်းရန်၊ ကျန်နေရာနှိပ်လျှင် မီးပိတ်ရန် */
+        /* မီးသီးအား စစ်ဆေးရန် နှိပ်ထားလျှင် မီးလင်းရန်၊ ကျန်နေရာနှိပ်လျှင် မီးပိတ်ရန် + မီးလင်းချိန် ရေပြင်လှိုင်းထစေရန် */
         function syncBulbState() {
             const isCheckActive = (currentTab === 'check');
             document.querySelectorAll('.bulb-glow-wrap').forEach(el => {
@@ -997,6 +1382,20 @@
                     el.classList.remove('bulb-is-lit');
                 }
             });
+
+            if (isCheckActive) {
+                const checkBulb = document.getElementById('bulb-check');
+                if (checkBulb) {
+                    const rect = checkBulb.getBoundingClientRect();
+                    if (rect.width > 0 && rect.height > 0) {
+                        LiquidWaterSystem.spawnWaterRipple(
+                            rect.left + rect.width / 2,
+                            rect.top + rect.height / 2,
+                            { size: 120 }
+                        );
+                    }
+                }
+            }
         }
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -1004,10 +1403,10 @@
             updateUIStrings();
             syncHeaderAndStatsVisibility('');
             syncBulbState();
+            setTimeout(() => LiquidWaterSystem.openDoor(), 700);
             loadData();
         });
 
-        /* အခန်းအတူနေစာရင်း အကွက်ကို ၂ စက္ကန့် ဖိနှိပ်ထားလျှင် ပုံကြီးဖြင့် ပြသရန် */
         function cancelRoommateLongPress(rowEl) {
             if (longPressTimer) {
                 clearTimeout(longPressTimer);
@@ -1090,27 +1489,8 @@
             hideKeyboard();
         }
 
-        /* ဒေတာရောက်ရှိချိန် အိတ်ထဲမှ မြန်မာ/ကမ္ဘောဒီးယား/လာအို စာရင်းများ အပေါ်ပျံတက်ပြီး အက်ထဲသို့ ဝင်ရောက်ခြင်း */
         function completeSplashAndEnterApp() {
-            if (hasExitedSplash) return;
-            hasExitedSplash = true;
-
-            const splash = document.getElementById('app-loading-splash');
-            const statusText = document.getElementById('splash-status-text');
-            const progressBar = document.getElementById('splash-progress-bar');
-
-            if (statusText) statusText.textContent = translations[currentLang].splashEntering;
-            if (progressBar) {
-                progressBar.classList.remove('w-2/3', 'animate-pulse');
-                progressBar.classList.add('w-full');
-            }
-
-            if (splash) {
-                splash.classList.add('splash-loaded');
-                setTimeout(() => {
-                    splash.classList.add('splash-exit');
-                }, 900);
-            }
+            LiquidWaterSystem.enterApp(900);
         }
 
         function getSafetyMatch(record) {
@@ -1330,15 +1710,9 @@
             const statsBox = document.getElementById('stats-summary-box');
             const headerActionBtns = document.getElementById('header-action-buttons');
 
-            if (headerBox) {
-                headerBox.classList.toggle('hidden', hasId);
-            }
-            if (statsBox) {
-                statsBox.classList.toggle('hidden', hasId);
-            }
-            if (headerActionBtns) {
-                headerActionBtns.classList.toggle('hidden', hasId);
-            }
+            if (headerBox) headerBox.classList.toggle('hidden', hasId);
+            if (statsBox) statsBox.classList.toggle('hidden', hasId);
+            if (headerActionBtns) headerActionBtns.classList.toggle('hidden', hasId);
         }
 
         function moveCaretToEnd() {
@@ -1364,7 +1738,15 @@
 
         function handleCardInput() {
             const cardInputEl = document.getElementById('card-no');
-            const cleanValue = cardInputEl.value.replace(/[^0-9]/g, '').slice(0, ID_COMPLETE_LENGTH);
+            const rawVal = cardInputEl.value;
+            const hasInvalidChar = /[^0-9]/.test(rawVal);
+            const cleanValue = rawVal.replace(/[^0-9]/g, '').slice(0, ID_COMPLETE_LENGTH);
+
+            if (hasInvalidChar) {
+                const rect = cardInputEl.getBoundingClientRect();
+                LiquidWaterSystem.triggerError(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5);
+            }
+
             if (cardInputEl.value !== cleanValue) {
                 cardInputEl.value = cleanValue;
             }
@@ -1487,11 +1869,7 @@
         }
 
         function selectQuickColor(key) {
-            if (selectedColorKey === key) {
-                selectedColorKey = '';
-            } else {
-                selectedColorKey = key;
-            }
+            selectedColorKey = (selectedColorKey === key) ? '' : key;
             updateColorQuickButtonsUI();
             renderActiveTable();
         }
@@ -1588,15 +1966,10 @@
 
             const pending = Math.max(0, total - present - absent);
 
-            const totalEl = document.getElementById('att-count-total');
-            const presentEl = document.getElementById('att-count-present');
-            const absentEl = document.getElementById('att-count-absent');
-            const pendingEl = document.getElementById('att-count-pending');
-
-            if (totalEl) totalEl.textContent = String(total);
-            if (presentEl) presentEl.textContent = String(present);
-            if (absentEl) absentEl.textContent = String(absent);
-            if (pendingEl) pendingEl.textContent = String(pending);
+            document.getElementById('att-count-total').textContent = String(total);
+            document.getElementById('att-count-present').textContent = String(present);
+            document.getElementById('att-count-absent').textContent = String(absent);
+            document.getElementById('att-count-pending').textContent = String(pending);
         }
 
         function copyAttendanceReport() {
@@ -1628,7 +2001,9 @@
             };
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(onCopied).catch(() => {});
+                navigator.clipboard.writeText(text).then(onCopied).catch(() => {
+                    LiquidWaterSystem.triggerError();
+                });
             }
         }
 
@@ -1679,15 +2054,15 @@
             document.getElementById('page-title').innerText = t.pageTitle;
             const splashTitle = document.getElementById('splash-system-title');
             if (splashTitle) splashTitle.textContent = t.pageTitle;
-            const splashStatus = document.getElementById('splash-status-text');
+            const splashStatus = document.getElementById('iphone17-status-text');
             if (splashStatus && !hasExitedSplash) splashStatus.textContent = t.splashLoading;
 
-            const flyMy = document.getElementById('fly-lbl-my');
-            const flyKh = document.getElementById('fly-lbl-kh');
-            const flyLa = document.getElementById('fly-lbl-la');
-            if (flyMy) flyMy.textContent = t.natMyanmar;
-            if (flyKh) flyKh.textContent = t.natCambodia;
-            if (flyLa) flyLa.textContent = t.natLaos;
+            const cardMm = document.getElementById('splash-card-mm');
+            const cardKh = document.getElementById('splash-card-kh');
+            const cardLa = document.getElementById('splash-card-la');
+            if (cardMm) cardMm.textContent = t.splashCardMm;
+            if (cardKh) cardKh.textContent = t.splashCardKh;
+            if (cardLa) cardLa.textContent = t.splashCardLa;
 
             document.getElementById('nav-check').innerText = t.navCheck;
             document.getElementById('nav-rooms').innerText = t.navRooms;
@@ -1720,19 +2095,12 @@
             const quickColorLbl = document.getElementById('lbl-quick-color-picker');
             if (quickColorLbl) quickColorLbl.textContent = t.quickColorLabel;
 
-            const attTotalLbl = document.getElementById('lbl-att-total');
-            const attPresentLbl = document.getElementById('lbl-att-present');
-            const attAbsentLbl = document.getElementById('lbl-att-absent');
-            const attPendingLbl = document.getElementById('lbl-att-pending');
-            const copyAttTxt = document.getElementById('txt-copy-attendance');
-            const resetAttTxt = document.getElementById('txt-reset-attendance');
-
-            if (attTotalLbl) attTotalLbl.textContent = t.attTotal;
-            if (attPresentLbl) attPresentLbl.textContent = t.attPresent;
-            if (attAbsentLbl) attAbsentLbl.textContent = t.attAbsent;
-            if (attPendingLbl) attPendingLbl.textContent = t.attPending;
-            if (copyAttTxt) copyAttTxt.textContent = t.btnCopyAtt;
-            if (resetAttTxt) resetAttTxt.textContent = t.btnResetAtt;
+            document.getElementById('lbl-att-total').textContent = t.attTotal;
+            document.getElementById('lbl-att-present').textContent = t.attPresent;
+            document.getElementById('lbl-att-absent').textContent = t.attAbsent;
+            document.getElementById('lbl-att-pending').textContent = t.attPending;
+            document.getElementById('txt-copy-attendance').textContent = t.btnCopyAtt;
+            document.getElementById('txt-reset-attendance').textContent = t.btnResetAtt;
 
             document.getElementById('txt-resigned-table').innerHTML = `<span id="bulb-resigned" class="bulb-glow-wrap !w-8 !h-8"><i class="fa-solid fa-lightbulb text-sm bulb-icon-glow"></i></span> <span>${t.resignedTable}</span>`;
 
@@ -1797,6 +2165,7 @@
                 completeSplashAndEnterApp();
             } catch (e) {
                 console.error(e);
+                LiquidWaterSystem.triggerError();
                 completeSplashAndEnterApp();
             }
         }
@@ -2004,6 +2373,10 @@
                 }
             } else {
                 clearEmployeeFields();
+                if (cardNoInput.length >= ID_COMPLETE_LENGTH && cardInputEl) {
+                    const rect = cardInputEl.getBoundingClientRect();
+                    LiquidWaterSystem.triggerError(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5);
+                }
             }
         }
 
@@ -2167,6 +2540,14 @@
 
             if (filteredList.length === 0) {
                 gridEl.innerHTML = `<div class="col-span-full text-center py-10 text-sm font-bold text-slate-500">${t.noActiveMatches}</div>`;
+                if (hasFilter) {
+                    const filterInputEl = document.getElementById('active-filter-input');
+                    const rect = filterInputEl ? filterInputEl.getBoundingClientRect() : null;
+                    LiquidWaterSystem.triggerError(
+                        rect ? rect.left + rect.width * 0.5 : window.innerWidth * 0.5,
+                        rect ? rect.bottom + 24 : window.innerHeight * 0.45
+                    );
+                }
                 return;
             }
 
