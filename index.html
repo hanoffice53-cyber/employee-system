@@ -13,188 +13,396 @@
 
     <style>
         :root {
-            --neu-bg: #eef2f8;
-            --neu-surface: rgba(249, 251, 255, 0.94);
-            --neu-surface-soft: rgba(242, 246, 252, 0.86);
-            --neu-shadow-raised:
-                14px 14px 28px rgba(145, 165, 194, 0.42),
-                -14px -14px 28px rgba(255, 255, 255, 0.96),
-                inset 2px 2px 3px rgba(255, 255, 255, 0.98),
-                inset -2px -2px 4px rgba(178, 194, 218, 0.25);
-            --neu-shadow-card:
-                10px 10px 22px rgba(148, 168, 196, 0.38),
-                -10px -10px 22px rgba(255, 255, 255, 0.95),
-                inset 1.5px 1.5px 3px rgba(255, 255, 255, 0.96),
-                inset -1.5px -1.5px 3px rgba(180, 196, 220, 0.22);
-            --neu-shadow-pill:
-                7px 7px 16px rgba(146, 166, 195, 0.38),
-                -7px -7px 16px rgba(255, 255, 255, 0.97),
-                inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.98),
-                inset -1px -1px 2px rgba(178, 194, 218, 0.22);
-            --neu-shadow-inset:
-                inset 6px 6px 13px rgba(154, 172, 198, 0.32),
-                inset -6px -6px 13px rgba(255, 255, 255, 0.95);
-            --neu-shadow-active:
-                inset 4px 4px 9px rgba(140, 160, 188, 0.4),
-                inset -4px -4px 9px rgba(255, 255, 255, 0.9);
+            --glass-bg: rgba(255, 255, 255, 0.44);
+            --glass-bg-strong: rgba(255, 255, 255, 0.62);
+            --glass-bg-soft: rgba(255, 255, 255, 0.32);
+            --glass-border: rgba(255, 255, 255, 0.78);
+            --glass-border-subtle: rgba(255, 255, 255, 0.52);
+            --glass-shadow:
+                0 14px 34px rgba(15, 23, 42, 0.08),
+                0 2px 8px rgba(56, 189, 248, 0.08),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+                inset 0 -1px 2px rgba(148, 163, 184, 0.16);
+            --glass-shadow-sm:
+                0 8px 20px rgba(15, 23, 42, 0.06),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+                inset 0 -1px 2px rgba(148, 163, 184, 0.14);
+            --glass-shadow-active:
+                0 6px 16px rgba(14, 165, 233, 0.16),
+                inset 0 2px 6px rgba(255, 255, 255, 0.95),
+                inset 0 0 0 1.5px rgba(52, 211, 153, 0.55);
         }
 
         html, body {
             font-family: 'Padauk', 'Sarabun', sans-serif;
             min-height: 100vh;
             color: #1e293b;
-            background-color: var(--neu-bg);
+            background-color: #e8eef8;
             background-image:
-                radial-gradient(circle at 12% 14%, rgba(165, 214, 255, 0.7) 0%, transparent 46%),
-                radial-gradient(circle at 88% 12%, rgba(214, 196, 255, 0.66) 0%, transparent 48%),
-                radial-gradient(circle at 82% 76%, rgba(255, 198, 224, 0.62) 0%, transparent 48%),
-                radial-gradient(circle at 18% 84%, rgba(167, 243, 224, 0.48) 0%, transparent 46%),
-                linear-gradient(145deg, #e6edf8 0%, #f0edf9 50%, #f8e9f3 100%);
+                radial-gradient(circle at 12% 14%, rgba(125, 211, 252, 0.65) 0%, transparent 45%),
+                radial-gradient(circle at 88% 12%, rgba(196, 181, 253, 0.62) 0%, transparent 46%),
+                radial-gradient(circle at 82% 78%, rgba(249, 168, 212, 0.52) 0%, transparent 46%),
+                radial-gradient(circle at 18% 84%, rgba(110, 231, 183, 0.45) 0%, transparent 45%),
+                linear-gradient(145deg, #e2ecfa 0%, #ede8fb 50%, #f6e7f2 100%);
             background-attachment: fixed;
             overflow-anchor: none;
             overscroll-behavior: none;
         }
 
-        /* 3D Soft Neumorphic Surfaces */
+        /* Liquid Glass Surfaces */
         .neu-shell {
-            background: rgba(248, 250, 255, 0.78);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1.5px solid rgba(255, 255, 255, 0.9);
-            box-shadow: var(--neu-shadow-raised);
+            background: var(--glass-bg);
+            backdrop-filter: blur(22px) saturate(165%);
+            -webkit-backdrop-filter: blur(22px) saturate(165%);
+            border: 1.5px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
         }
 
         .neu-inner-frame {
-            background: rgba(243, 247, 253, 0.74);
-            border: 1px solid rgba(255, 255, 255, 0.88);
-            box-shadow: var(--neu-shadow-inset);
+            background: var(--glass-bg-soft);
+            backdrop-filter: blur(18px) saturate(155%);
+            -webkit-backdrop-filter: blur(18px) saturate(155%);
+            border: 1.5px solid var(--glass-border-subtle);
+            box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.65), inset 0 -2px 8px rgba(148, 163, 184, 0.12);
         }
 
         .neu-card {
-            background: var(--neu-surface);
-            border: 1.5px solid rgba(255, 255, 255, 0.94);
-            box-shadow: var(--neu-shadow-card);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            background: var(--glass-bg-strong);
+            backdrop-filter: blur(20px) saturate(165%);
+            -webkit-backdrop-filter: blur(20px) saturate(165%);
+            border: 1.5px solid var(--glass-border);
+            box-shadow: var(--glass-shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
 
         .neu-pill {
-            background: rgba(250, 252, 255, 0.9);
-            border: 1.5px solid rgba(255, 255, 255, 0.95);
-            box-shadow: var(--neu-shadow-pill);
+            background: var(--glass-bg-strong);
+            backdrop-filter: blur(16px) saturate(160%);
+            -webkit-backdrop-filter: blur(16px) saturate(160%);
+            border: 1.5px solid var(--glass-border);
+            box-shadow: var(--glass-shadow-sm);
             transition: all 0.18s ease;
         }
 
         .neu-pill:hover {
             transform: translateY(-1.5px);
-            background: rgba(255, 255, 255, 0.99);
+            background: rgba(255, 255, 255, 0.78);
             box-shadow:
-                9px 9px 18px rgba(145, 165, 194, 0.42),
-                -9px -9px 18px rgba(255, 255, 255, 0.99),
-                inset 1.5px 1.5px 2px rgba(255, 255, 255, 1);
+                0 10px 24px rgba(15, 23, 42, 0.09),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
         }
 
         .neu-pill:active,
         .neu-pill-active {
             transform: translateY(0.5px);
-            background: rgba(235, 242, 252, 0.94);
-            box-shadow: var(--neu-shadow-active);
+            background: rgba(255, 255, 255, 0.84);
+            box-shadow: var(--glass-shadow-active);
         }
 
         .neu-row-pill {
-            background: rgba(251, 253, 255, 0.92);
-            border: 1.5px solid rgba(255, 255, 255, 0.96);
-            box-shadow:
-                7px 7px 16px rgba(150, 170, 198, 0.34),
-                -7px -7px 16px rgba(255, 255, 255, 0.97),
-                inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.98),
-                inset -1px -1px 2px rgba(180, 196, 220, 0.2);
+            background: rgba(255, 255, 255, 0.66);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1.5px solid var(--glass-border);
+            box-shadow: var(--glass-shadow-sm);
             transition: transform 0.16s ease, box-shadow 0.16s ease;
         }
 
         .neu-row-pill:hover {
             transform: translateY(-1px);
+            background: rgba(255, 255, 255, 0.78);
         }
 
         .neu-row-pill-active {
-            border: 1.5px solid rgba(52, 211, 153, 0.8);
+            border: 1.5px solid rgba(52, 211, 153, 0.82);
+            background: rgba(255, 255, 255, 0.8);
             box-shadow:
-                8px 8px 18px rgba(150, 170, 198, 0.38),
-                -8px -8px 18px rgba(255, 255, 255, 0.99),
-                0 0 0 3px rgba(167, 243, 208, 0.38);
+                0 8px 22px rgba(16, 185, 129, 0.14),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+                0 0 0 3px rgba(167, 243, 208, 0.35);
         }
 
         .quad-tile-3d {
-            background: rgba(255, 255, 255, 0.94);
-            border: 1.5px solid rgba(255, 255, 255, 0.98);
-            box-shadow:
-                4px 4px 10px rgba(152, 172, 198, 0.32),
-                -4px -4px 10px rgba(255, 255, 255, 0.96),
-                inset 1px 1px 2px rgba(255, 255, 255, 0.98);
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid var(--glass-border);
+            box-shadow: var(--glass-shadow-sm);
             transition: transform 0.16s ease, box-shadow 0.16s ease;
         }
 
         .quad-tile-3d:hover {
             transform: translateY(-1px);
-            box-shadow:
-                6px 6px 13px rgba(152, 172, 198, 0.38),
-                -6px -6px 13px rgba(255, 255, 255, 0.99);
+            background: rgba(255, 255, 255, 0.86);
         }
 
         .gallery-card-3d {
-            background: rgba(255, 255, 255, 0.95);
-            border: 1.5px solid rgba(226, 232, 240, 0.95);
-            box-shadow:
-                6px 6px 14px rgba(150, 170, 198, 0.25),
-                -6px -6px 14px rgba(255, 255, 255, 0.96),
-                inset 1px 1px 2px rgba(255, 255, 255, 0.98);
+            background: rgba(255, 255, 255, 0.68);
+            backdrop-filter: blur(16px) saturate(155%);
+            -webkit-backdrop-filter: blur(16px) saturate(155%);
+            border: 1.5px solid var(--glass-border);
+            box-shadow: var(--glass-shadow-sm);
             transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
         }
 
         .gallery-card-3d:hover {
             transform: translateY(-2px);
-            border-color: rgba(52, 211, 153, 0.65);
-            box-shadow:
-                9px 9px 18px rgba(150, 170, 198, 0.34),
-                -9px -9px 18px rgba(255, 255, 255, 0.99);
+            background: rgba(255, 255, 255, 0.82);
+            border-color: rgba(52, 211, 153, 0.75);
         }
 
         .gallery-card-present {
-            border-color: rgba(16, 185, 129, 0.85) !important;
-            background: linear-gradient(180deg, rgba(236, 253, 245, 0.96) 0%, rgba(255, 255, 255, 0.96) 100%);
-            box-shadow:
-                6px 6px 14px rgba(16, 185, 129, 0.18),
-                -6px -6px 14px rgba(255, 255, 255, 0.98),
-                0 0 0 2px rgba(167, 243, 208, 0.45);
+            border-color: rgba(16, 185, 129, 0.88) !important;
+            background: linear-gradient(180deg, rgba(209, 250, 229, 0.72) 0%, rgba(255, 255, 255, 0.78) 100%);
         }
 
         .gallery-card-absent {
-            border-color: rgba(244, 63, 94, 0.85) !important;
-            background: linear-gradient(180deg, rgba(255, 241, 242, 0.96) 0%, rgba(255, 255, 255, 0.96) 100%);
-            box-shadow:
-                6px 6px 14px rgba(244, 63, 94, 0.16),
-                -6px -6px 14px rgba(255, 255, 255, 0.98),
-                0 0 0 2px rgba(254, 205, 211, 0.5);
+            border-color: rgba(244, 63, 94, 0.88) !important;
+            background: linear-gradient(180deg, rgba(255, 228, 230, 0.72) 0%, rgba(255, 255, 255, 0.78) 100%);
         }
 
-        /* အောက်ခြေ စာတမ်းအရှင် (Soft Frosted Neumorphic + စာသားအနီ) */
+        /* မီးသီးပုံနှင့် မီးအလင်းရောင် (စစ်ဆေးရန် နှိပ်ထားလျှင် မီးလင်း / ကျန်နေရာနှိပ်လျှင် မီးပိတ်) */
+        .bulb-glow-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.55);
+            border: 1.5px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.25s ease;
+        }
+
+        .bulb-icon-glow {
+            color: #94a3b8;
+            transition: all 0.25s ease;
+        }
+
+        .bulb-glow-wrap.bulb-is-lit {
+            background: radial-gradient(circle, rgba(254, 240, 138, 0.98) 0%, rgba(251, 191, 36, 0.52) 58%, rgba(251, 191, 36, 0) 80%);
+            box-shadow:
+                0 0 16px rgba(250, 204, 21, 0.95),
+                0 0 30px rgba(245, 158, 11, 0.55);
+            animation: bulb-pulse 2.2s ease-in-out infinite;
+        }
+
+        .bulb-glow-wrap.bulb-is-lit .bulb-icon-glow {
+            color: #eab308;
+            filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.95)) drop-shadow(0 0 12px rgba(245, 158, 11, 0.8));
+        }
+
+        @keyframes bulb-pulse {
+            0%, 100% {
+                box-shadow:
+                    0 0 14px rgba(250, 204, 21, 0.82),
+                    0 0 26px rgba(245, 158, 11, 0.45);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow:
+                    0 0 20px rgba(250, 204, 21, 1),
+                    0 0 36px rgba(245, 158, 11, 0.72);
+                transform: scale(1.06);
+            }
+        }
+
+        /* နှိပ်သည့်နေရာကို ပြသပေးမည့် Tap Indicator */
+        .tap-indicator-ring {
+            position: fixed;
+            width: 44px;
+            height: 44px;
+            margin-left: -22px;
+            margin-top: -22px;
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 120;
+            border: 2.5px solid rgba(250, 204, 21, 0.95);
+            background: radial-gradient(circle, rgba(254, 240, 138, 0.78) 0%, rgba(250, 204, 21, 0.16) 70%, transparent 100%);
+            box-shadow: 0 0 18px rgba(250, 204, 21, 0.9);
+            animation: tap-ripple-out 0.55s ease-out forwards;
+        }
+
+        @keyframes tap-ripple-out {
+            0% {
+                opacity: 1;
+                transform: scale(0.35);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.45);
+            }
+        }
+
+        /* Splash / Loading Intro Overlay: လူတစ်ယောက် အိတ်ဆွဲလာပြီး အိတ်ချလိုက်စဉ် မြန်မာ/ကမ္ဘောဒီးယား/လာအို စာရင်းများ အပေါ်သို့ ပျံတက်ခြင်း */
+        #app-loading-splash {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(125, 211, 252, 0.72) 0%, transparent 48%),
+                radial-gradient(circle at 80% 20%, rgba(196, 181, 253, 0.68) 0%, transparent 48%),
+                radial-gradient(circle at 50% 85%, rgba(254, 240, 138, 0.45) 0%, transparent 55%),
+                linear-gradient(150deg, rgba(226, 236, 250, 0.92) 0%, rgba(237, 232, 251, 0.92) 55%, rgba(246, 231, 242, 0.92) 100%);
+            backdrop-filter: blur(24px) saturate(165%);
+            -webkit-backdrop-filter: blur(24px) saturate(165%);
+            transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s ease;
+        }
+
+        #app-loading-splash.splash-exit {
+            opacity: 0;
+            transform: scale(1.03);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .carrier-stage {
+            position: relative;
+            width: 310px;
+            height: 220px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            overflow: visible;
+        }
+
+        .carrier-person-bag {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            animation: person-walk-and-drop 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes person-walk-and-drop {
+            0% {
+                transform: translateX(-110px) translateY(0px);
+                opacity: 0.4;
+            }
+            55% {
+                transform: translateX(0px) translateY(0px);
+                opacity: 1;
+            }
+            75% {
+                transform: translateX(0px) translateY(5px);
+            }
+            100% {
+                transform: translateX(0px) translateY(0px);
+                opacity: 1;
+            }
+        }
+
+        .bag-drop-anim {
+            animation: bag-settle 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes bag-settle {
+            0%, 55% {
+                transform: translateY(-6px) rotate(-4deg);
+            }
+            78% {
+                transform: translateY(4px) rotate(2deg);
+            }
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+        }
+
+        .flying-country-tag {
+            position: absolute;
+            bottom: 34px;
+            padding: 5px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 800;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 10px 22px rgba(15, 23, 42, 0.14),
+                0 0 14px rgba(250, 204, 21, 0.45);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .splash-loaded .fly-myanmar {
+            animation: fly-up-myanmar 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+        }
+
+        .splash-loaded .fly-cambodia {
+            animation: fly-up-cambodia 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+        }
+
+        .splash-loaded .fly-laos {
+            animation: fly-up-laos 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.31s forwards;
+        }
+
+        @keyframes fly-up-myanmar {
+            0% {
+                opacity: 0;
+                transform: translate(-18px, 10px) scale(0.7);
+            }
+            25% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-85px, -165px) scale(1.06);
+            }
+        }
+
+        @keyframes fly-up-cambodia {
+            0% {
+                opacity: 0;
+                transform: translate(12px, 10px) scale(0.7);
+            }
+            25% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(75px, -175px) scale(1.06);
+            }
+        }
+
+        @keyframes fly-up-laos {
+            0% {
+                opacity: 0;
+                transform: translate(-4px, 10px) scale(0.7);
+            }
+            25% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-10px, -200px) scale(1.08);
+            }
+        }
+
+        /* အောက်ခြေ စာတမ်းအရှင် (Liquid Glass + စာသားအနီ) */
         .bottom-ticker {
             position: fixed;
             left: 0;
             bottom: 0;
             width: 100%;
             height: 44px;
-            background: rgba(244, 248, 255, 0.88);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            background: rgba(255, 255, 255, 0.62);
+            backdrop-filter: blur(20px) saturate(165%);
+            -webkit-backdrop-filter: blur(20px) saturate(165%);
             color: #dc2626;
-            border-top: 1.5px solid rgba(255, 255, 255, 0.95);
+            border-top: 1.5px solid rgba(255, 255, 255, 0.85);
             overflow: hidden;
             display: flex;
             align-items: center;
             z-index: 45;
             box-shadow:
-                0 -8px 22px rgba(150, 170, 198, 0.3),
-                inset 0 1.5px 2px rgba(255, 255, 255, 0.96);
+                0 -8px 24px rgba(15, 23, 42, 0.08),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.9);
         }
 
         .ticker-track {
@@ -223,12 +431,57 @@
 </head>
 <body class="min-h-screen text-slate-800 flex flex-col pb-14">
 
+    <!-- SPLASH / LOADING OVERLAY: ဒေတာဆွဲနေစဉ် အက်အဝင်ကို ထိန်းထားပြီး အိတ်ချချိန် စာရင်းများ အပေါ်ပျံတက်ခြင်း -->
+    <div id="app-loading-splash" aria-live="polite">
+        <div class="neu-shell rounded-[32px] p-6 max-w-sm w-full flex flex-col items-center text-center space-y-4">
+            <!-- မီးသီးပုံနှင့် မီးအလင်းရောင် -->
+            <div class="flex items-center gap-2">
+                <span class="bulb-glow-wrap bulb-is-lit">
+                    <i class="fa-solid fa-lightbulb text-lg bulb-icon-glow"></i>
+                </span>
+                <span id="splash-system-title" class="text-sm font-black text-slate-800">ဝန်ထမ်းနှင့် အခန်း စီမံခန့်ခွဲမှု စနစ်</span>
+            </div>
+
+            <!-- လူတစ်ယောက် အိတ်ဆွဲလာပြီး အိတ်ထဲမှ မြန်မာ/ကမ္ဘောဒီးယား/လာအို စာရင်းများ အပေါ်ပျံတက်သည့် စင်မြင် -->
+            <div class="carrier-stage">
+                <span class="flying-country-tag fly-myanmar text-emerald-800">🇲🇲 <span id="fly-lbl-my">မြန်မာ</span></span>
+                <span class="flying-country-tag fly-cambodia text-amber-800">🇰🇭 <span id="fly-lbl-kh">ကမ္ဘောဒီးယား</span></span>
+                <span class="flying-country-tag fly-laos text-purple-800">🇱🇦 <span id="fly-lbl-la">လာအို</span></span>
+
+                <div class="carrier-person-bag">
+                    <!-- အိတ်ဆွဲလာသူ -->
+                    <div class="flex flex-col items-center text-slate-700">
+                        <div class="w-9 h-9 rounded-full bg-sky-100/90 border-2 border-white shadow flex items-center justify-center text-sky-700">
+                            <i class="fa-solid fa-user text-base"></i>
+                        </div>
+                        <div class="w-10 h-12 rounded-t-2xl rounded-b-lg bg-slate-700 text-white flex items-center justify-center shadow mt-0.5">
+                            <i class="fa-solid fa-person-walking text-base"></i>
+                        </div>
+                    </div>
+
+                    <!-- ချလိုက်သည့် အိတ် -->
+                    <div class="bag-drop-anim neu-card w-14 h-12 rounded-2xl flex flex-col items-center justify-center text-amber-600 border-2 border-amber-300/80 mb-0.5">
+                        <i class="fa-solid fa-briefcase text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-1">
+                <p id="splash-status-text" class="text-xs font-extrabold text-slate-700">ဒေတာ ဆွဲယူနေပါသည်... ခေတ္တစောင့်ပါ</p>
+                <div class="w-44 h-1.5 rounded-full bg-white/70 overflow-hidden mx-auto">
+                    <div id="splash-progress-bar" class="h-full w-2/3 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-emerald-500 animate-pulse"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ROOM DETAILS POPUP MODAL -->
-    <div id="room-detail-modal" class="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div id="room-detail-modal" class="fixed inset-0 bg-slate-900/35 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
         <div class="neu-card rounded-3xl p-5 w-full max-w-lg space-y-4 max-h-[90vh] flex flex-col">
-            <div class="flex justify-between items-center border-b border-slate-200/70 pb-3">
+            <div class="flex justify-between items-center border-b border-white/60 pb-3">
                 <h3 id="modal-room-title" class="text-lg font-black text-slate-800 flex items-center gap-2">
-                    <i class="fa-solid fa-door-open text-emerald-600"></i> <span id="txt-modal-room-heading">အခန်း အသေးစိတ်</span>
+                    <span class="bulb-glow-wrap !w-8 !h-8"><i class="fa-solid fa-lightbulb text-sm bulb-icon-glow"></i></span>
+                    <span id="txt-modal-room-heading">အခန်း အသေးစိတ်</span>
                 </h3>
                 <button type="button" onclick="closeRoomModal()" class="neu-pill w-9 h-9 rounded-full text-slate-600 hover:text-rose-600 flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
@@ -237,7 +490,7 @@
             <div id="modal-room-members-list" class="overflow-y-auto space-y-3 pr-1 flex-grow">
                 <!-- Members with Large Photos will load here -->
             </div>
-            <div class="border-t border-slate-200/70 pt-3 text-center">
+            <div class="border-t border-white/60 pt-3 text-center">
                 <button type="button" onclick="closeRoomModal()" id="txt-close-btn" class="neu-pill text-slate-800 font-bold px-7 py-2 rounded-2xl text-xs">
                     ပိတ်မည်
                 </button>
@@ -246,7 +499,7 @@
     </div>
 
     <!-- PHOTO ZOOM POPUP MODAL -->
-    <div id="photo-zoom-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" onclick="closePhotoZoom()">
+    <div id="photo-zoom-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden" onclick="closePhotoZoom()">
         <div class="relative max-w-full max-h-full flex flex-col items-center">
             <img id="zoomed-photo" src="" class="max-w-[90vw] max-h-[85vh] rounded-3xl object-contain border-4 border-white/90 shadow-2xl">
             <p id="txt-zoom-instruction" class="text-slate-800 text-xs font-bold mt-3 neu-pill px-4 py-1.5 rounded-full">ပိတ်ရန် ဤပုံပေါ် (သို့) အပြင်ဘက်သို့ နှိပ်ပါ</p>
@@ -256,7 +509,7 @@
     <!-- MAIN APP CONTENT -->
     <div id="app-content" class="min-h-screen flex flex-col">
 
-        <!-- Navigation Menu Bar (Soft Floating 3D Pills) -->
+        <!-- Navigation Menu Bar (Liquid Glass Floating Pills) -->
         <header class="sticky top-0 z-40 pt-2.5 pb-1">
             <div class="max-w-7xl mx-auto px-2.5 sm:px-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
                 <div class="flex items-center gap-2 overflow-x-auto py-1 px-0.5">
@@ -283,10 +536,12 @@
             <!-- SECTION 1: CHECK & SEARCH -->
             <div id="section-check" class="app-section space-y-4">
                 <div class="neu-shell rounded-[30px] p-3.5 sm:p-6 max-w-4xl mx-auto space-y-3.5">
-                    <!-- ခေါင်းစဉ် (ID ထည့်လျှင် ဖျောက်ရန်) -->
-                    <div id="search-header-box" class="border-b border-slate-200/70 pb-2.5 flex items-center justify-between">
-                        <h2 id="txt-section-search" class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
-                            <i class="fa-solid fa-address-card text-emerald-600"></i>
+                    <!-- ခေါင်းစဉ် (ID ထည့်လျှင် ဖျောက်ရန်) + မီးသီးပုံနှင့် မီးအလင်းရောင် -->
+                    <div id="search-header-box" class="border-b border-white/60 pb-2.5 flex items-center justify-between">
+                        <h2 id="txt-section-search" class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2.5">
+                            <span id="bulb-check" class="bulb-glow-wrap bulb-is-lit">
+                                <i class="fa-solid fa-lightbulb text-base bulb-icon-glow"></i>
+                            </span>
                             <span>ဝန်ထမ်း အချက်အလက် ကြည့်ရှုရန်</span>
                         </h2>
                     </div>
@@ -303,7 +558,7 @@
                                 <span class="text-indigo-700 whitespace-nowrap">(<span id="lbl-boy-2">BOY</span>: <strong id="stat-kh-boy">0</strong> / <span id="lbl-girl-2">GIRL</span>: <strong id="stat-kh-girl">0</strong>)</span>
                             </div>
                         </div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/60 pt-1.5">
                             <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                                 <span class="text-purple-800 whitespace-nowrap"><span id="lbl-stat-laos">လာအို</span>: <strong id="stat-la-total" class="text-purple-950 text-sm">0</strong></span>
                                 <span class="text-indigo-700 whitespace-nowrap">(<span id="lbl-boy-3">BOY</span>: <strong id="stat-la-boy">0</strong> / <span id="lbl-girl-3">GIRL</span>: <strong id="stat-la-girl">0</strong>)</span>
@@ -320,32 +575,27 @@
                             <!-- Left Column: Single Photo OR Dynamic 1/2/3/4 Roommates Grid after 10s -->
                             <div class="flex flex-col items-center justify-start space-y-3 min-w-0">
                                 <div class="neu-card flex flex-col items-center justify-between rounded-3xl p-2 w-full h-64 relative overflow-hidden">
-                                    <div class="w-full h-[218px] overflow-hidden rounded-2xl bg-slate-100/80 relative flex items-center justify-center shadow-inner">
+                                    <div class="w-full h-[218px] overflow-hidden rounded-2xl bg-white/40 relative flex items-center justify-center shadow-inner">
                                         <!-- Single Employee Photo View -->
                                         <div id="single-photo-view" class="w-full h-full relative flex items-center justify-center">
                                             <img id="profile-preview" src="https://via.placeholder.com/300" alt="Photo" onclick="zoomPhoto(this.src)" onerror="this.onerror=null; this.src='https://via.placeholder.com/300';" class="w-full h-full object-contain object-top cursor-pointer hover:opacity-95 transition" title="ဖိနှိပ်၍ ပုံကြီးကြည့်ရန်">
 
                                             <!-- အရောင်ကို ဓာတ်ပုံအတွင်း ထောင့်စွန်းတွင် ပြသရန် -->
-                                            <div id="photo-color-badge" class="hidden absolute top-2 right-2 items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm shadow-md border pointer-events-none">
+                                            <div id="photo-color-badge" class="hidden absolute top-2 right-2 items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/85 backdrop-blur-md shadow-md border pointer-events-none">
                                                 <span id="photo-color-dot" class="w-3 h-3 rounded-full shrink-0 border border-black/20"></span>
                                                 <span id="photo-color-name" class="text-[11px] font-extrabold leading-none"></span>
                                             </div>
                                         </div>
 
                                         <!-- Dynamic 1 / 2 / 3 / 4 Roommates Grid (Shown after 10 seconds) -->
-                                        <div id="roommates-quad-view" class="hidden w-full h-full gap-1.5 p-1 bg-slate-200/45"></div>
-
-                                        <!-- Quick Toggle Button between Single Photo & Roommates Grid -->
-                                        <button type="button" id="btn-toggle-photo-mode" onclick="togglePhotoDisplayMode()" class="neu-pill hidden absolute bottom-2 left-2 z-10 px-2.5 py-0.5 rounded-full text-slate-800 text-[10px] font-extrabold transition" title="ဓာတ်ပုံ / အခန်းအတူနေ ပြောင်းကြည့်ရန်">
-                                            <span id="photo-mode-label">အခန်းပုံ</span>
-                                        </button>
+                                        <div id="roommates-quad-view" class="hidden w-full h-full gap-1.5 p-1 bg-white/25"></div>
                                     </div>
-                                    <span id="photo-box-footer-label" class="text-[10px] text-slate-400 font-bold tracking-widest pt-1">PHOTO</span>
+                                    <span id="photo-box-footer-label" class="text-[10px] text-slate-500 font-bold tracking-widest pt-1">PHOTO</span>
                                 </div>
 
                                 <div id="room-card-preview" class="neu-card w-full rounded-3xl overflow-hidden hidden flex-col p-1.5">
                                     <div id="preview-room-title" onclick="openRoomModalFromPreview()" class="neu-pill text-slate-900 font-black text-center py-1.5 text-xs rounded-2xl cursor-pointer">ROOM</div>
-                                    <div id="preview-room-members" class="divide-y divide-slate-200/60 pt-1.5 px-1 text-[11px] max-h-32 overflow-y-auto"></div>
+                                    <div id="preview-room-members" class="divide-y divide-white/60 pt-1.5 px-1 text-[11px] max-h-32 overflow-y-auto"></div>
                                 </div>
                             </div>
 
@@ -392,9 +642,9 @@
             <!-- SECTION 2: ROOM GRID VIEW -->
             <div id="section-rooms" class="app-section space-y-4 hidden">
                 <div class="neu-shell rounded-[30px] p-5 space-y-4">
-                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-200/70 pb-3 gap-3">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-white/60 pb-3 gap-3">
                         <h2 id="txt-grid-title" class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                            <i class="fa-solid fa-table-cells text-emerald-600"></i>
+                            <span id="bulb-rooms" class="bulb-glow-wrap !w-8 !h-8"><i class="fa-solid fa-lightbulb text-sm bulb-icon-glow"></i></span>
                             <span>အခန်းများအလိုက် ကြည့်ရှုရန် </span>
                         </h2>
                         <div class="flex flex-wrap gap-2 text-xs font-bold">
@@ -413,10 +663,11 @@
             <!-- SECTION 3: ACTIVE RESIDENTS GALLERY, COLOR QUICK PICKER & MEETING ATTENDANCE -->
             <div id="section-active" class="app-section space-y-4 hidden">
                 <div class="neu-shell rounded-[30px] p-4 sm:p-5 space-y-4">
-                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-200/70 pb-3 gap-3">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/60 pb-3 gap-3">
                         <div class="flex items-center gap-2.5">
                             <h2 id="txt-active-table" class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                                <i class="fa-solid fa-users text-emerald-600"></i> <span>လက်ရှိ နေထိုင်သူများ စာရင်း</span>
+                                <span id="bulb-active" class="bulb-glow-wrap !w-8 !h-8"><i class="fa-solid fa-lightbulb text-sm bulb-icon-glow"></i></span>
+                                <span>လက်ရှိ နေထိုင်သူများ စာရင်း</span>
                             </h2>
                             <span id="active-result-count" class="neu-pill px-2.5 py-0.5 rounded-full text-xs font-extrabold text-emerald-800">0</span>
                         </div>
@@ -488,7 +739,7 @@
                         </div>
                     </div>
 
-                    <!-- Gallery Grid (ပုံပါအတိုင်း ဓာတ်ပုံ၊ အောက်ခြေကဒ်နံပါတ် နှင့် လာ/မလာ အမှတ်အသား ခလုတ်များ) -->
+                    <!-- Gallery Grid (ဓာတ်ပုံ၊ အောက်ခြေကဒ်နံပါတ် နှင့် လာ/မလာ အမှတ်အသား ခလုတ်များ) -->
                     <div id="active-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 gap-3"></div>
                 </div>
             </div>
@@ -496,13 +747,14 @@
             <!-- SECTION 4: RESIGNED TABLE -->
             <div id="section-resigned" class="app-section space-y-4 hidden">
                 <div class="neu-shell rounded-[30px] p-5">
-                    <h2 id="txt-resigned-table" class="text-lg font-bold text-rose-700 mb-4 border-b border-slate-200/70 pb-2.5 flex items-center gap-2">
-                        <i class="fa-solid fa-user-xmark text-rose-500"></i> <span>အလုပ်ထွက်သူများ စာရင်း (သီးသန့်)</span>
+                    <h2 id="txt-resigned-table" class="text-lg font-bold text-rose-700 mb-4 border-b border-white/60 pb-2.5 flex items-center gap-2">
+                        <span id="bulb-resigned" class="bulb-glow-wrap !w-8 !h-8"><i class="fa-solid fa-lightbulb text-sm bulb-icon-glow"></i></span>
+                        <span>အလုပ်ထွက်သူများ စာရင်း (သီးသန့်)</span>
                     </h2>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse text-sm">
                             <thead>
-                                <tr class="text-rose-900 border-b border-slate-200/80">
+                                <tr class="text-rose-900 border-b border-white/60">
                                     <th id="th-r-photo" class="p-3">ဓာတ်ပုံ</th>
                                     <th id="th-r-card" class="p-3">ကဒ်နံပါတ်</th>
                                     <th id="th-r-name" class="p-3">အမည် (မြန်မာ/ထိုင်း)</th>
@@ -511,7 +763,7 @@
                                     <th id="th-r-room" class="p-3">အခန်း/အခြေအနေ</th>
                                 </tr>
                             </thead>
-                            <tbody id="resigned-table-body" class="divide-y divide-slate-200/60"></tbody>
+                            <tbody id="resigned-table-body" class="divide-y divide-white/50"></tbody>
                         </table>
                     </div>
                 </div>
@@ -547,6 +799,7 @@
 
         let residents = [];
         let sheetAnnouncements = { my: "", th: "" };
+        let currentTab = 'check';
         let currentRoomTab = 'A';
         let currentActiveNationality = 'Myanmar';
         let activeFilterQuery = '';
@@ -556,6 +809,7 @@
         let isTickerVisible = localStorage.getItem('ticker_visible') !== 'false';
         let activeModalRoomNo = '';
         let lastSearchedCard = '';
+        let hasExitedSplash = false;
 
         // 10s Roommates Dynamic Grid state
         let roommateSwitchTimeout = null;
@@ -574,6 +828,8 @@
                 adShow: "ဖွင့်ရန်",
                 adHide: "ပိတ်ရန်",
                 sectionSearch: "ဝန်ထမ်း အချက်အလက် ကြည့်ရှုရန်",
+                splashLoading: "ဒေတာ ဆွဲယူနေပါသည်... ခေတ္တစောင့်ပါ",
+                splashEntering: "ဒေတာ ရရှိပါပြီ... အက်ထဲသို့ ဝင်ရောက်နေပါသည်",
                 lblCard: "ကဒ်နံပါတ် / ID",
                 lblCardPlaceholder: "ID ၅ လုံး ရိုက်ထည့်ပါ",
                 lblName: "အမည် (မြန်မာ)",
@@ -619,8 +875,6 @@
                 girlLabel: "GIRL",
                 photoFooterSingle: "PHOTO",
                 photoFooterRoommatesFmt: (n) => `အခန်းအတူနေ (${n} ဦး)`,
-                btnShowSingle: "၁ ဦးပုံ",
-                btnShowQuadFmt: (n) => `${n} ဦးပုံ`,
                 announcement: "📢 ကြော်ငြာ - ဝန်ထမ်းနှင့် အခန်း စီမံခန့်ခွဲမှု စနစ်မှ ကြိုဆိုပါသည်။"
             },
             th: {
@@ -632,6 +886,8 @@
                 adShow: "เปิดประกาศ",
                 adHide: "ปิดประกาศ",
                 sectionSearch: "ตรวจสอบข้อมูลพนักงาน",
+                splashLoading: "กำลังโหลดข้อมูล... กรุณารอสักครู่",
+                splashEntering: "โหลดข้อมูลสำเร็จ... กำลังเข้าสู่ระบบ",
                 lblCard: "รหัสบัตร / ID",
                 lblCardPlaceholder: "พิมพ์รหัส ID 5 หลัก",
                 lblName: "ชื่อ (เมียนมา)",
@@ -677,18 +933,62 @@
                 girlLabel: "GIRL",
                 photoFooterSingle: "PHOTO",
                 photoFooterRoommatesFmt: (n) => `เพื่อนร่วมห้อง (${n} คน)`,
-                btnShowSingle: "รูปเดียว",
-                btnShowQuadFmt: (n) => `${n} คน`,
                 announcement: "📢 ประกาศ - ยินดีต้อนรับสู่ระบบจัดการข้อมูลพนักงานและห้องพัก"
             }
         };
+
+        /* နှိပ်သည့်နေရာကို မီးအလင်းစက်ဝိုင်းဖြင့် ပြသခြင်း */
+        document.addEventListener('pointerdown', (e) => {
+            const ring = document.createElement('span');
+            ring.className = 'tap-indicator-ring';
+            ring.style.left = `${e.clientX}px`;
+            ring.style.top = `${e.clientY}px`;
+            document.body.appendChild(ring);
+            setTimeout(() => ring.remove(), 580);
+        }, { passive: true });
+
+        /* မီးသီးအား စစ်ဆေးရန် နှိပ်ထားလျှင် မီးလင်းရန်၊ ကျန်နေရာနှိပ်လျှင် မီးပိတ်ရန် */
+        function syncBulbState() {
+            const isCheckActive = (currentTab === 'check');
+            document.querySelectorAll('.bulb-glow-wrap').forEach(el => {
+                if (el.id === 'bulb-check') {
+                    el.classList.toggle('bulb-is-lit', isCheckActive);
+                } else {
+                    el.classList.remove('bulb-is-lit');
+                }
+            });
+        }
 
         window.addEventListener('DOMContentLoaded', () => {
             applyTickerVisibility();
             updateUIStrings();
             syncHeaderAndStatsVisibility('');
+            syncBulbState();
             loadData();
         });
+
+        /* ဒေတာရောက်ရှိချိန် အိတ်ထဲမှ မြန်မာ/ကမ္ဘောဒီးယား/လာအို စာရင်းများ အပေါ်ပျံတက်ပြီး အက်ထဲသို့ ဝင်ရောက်ခြင်း */
+        function completeSplashAndEnterApp() {
+            if (hasExitedSplash) return;
+            hasExitedSplash = true;
+
+            const splash = document.getElementById('app-loading-splash');
+            const statusText = document.getElementById('splash-status-text');
+            const progressBar = document.getElementById('splash-progress-bar');
+
+            if (statusText) statusText.textContent = translations[currentLang].splashEntering;
+            if (progressBar) {
+                progressBar.classList.remove('w-2/3', 'animate-pulse');
+                progressBar.classList.add('w-full');
+            }
+
+            if (splash) {
+                splash.classList.add('splash-loaded');
+                setTimeout(() => {
+                    splash.classList.add('splash-exit');
+                }, 900);
+            }
+        }
 
         function getSafetyMatch(record) {
             const rawSafety = String(
@@ -715,7 +1015,7 @@
             return '';
         }
 
-        /* အရောင်ကို ဓာတ်ပုံအတွင်း ထောင့်စွန်းတွင် အရောင်စက်ဝိုင်းတစ်ခုတည်းဖြင့် ပြသခြင်း */
+        /* အရောင်ကို ဓာတ်ပုံအတွင်း ထောင့်စွန်းတွင် ပြသခြင်း */
         function renderPhotoColorBadge(record) {
             const badge = document.getElementById('photo-color-badge');
             const dot = document.getElementById('photo-color-dot');
@@ -767,10 +1067,9 @@
             return currentRoommatesList.slice(startIdx, startIdx + ROOMMATE_PAGE_SIZE).length;
         }
 
-        function updatePhotoFooterAndToggleLabel() {
+        function updatePhotoFooterLabel() {
             const t = translations[currentLang];
             const footerEl = document.getElementById('photo-box-footer-label');
-            const modeLabelEl = document.getElementById('photo-mode-label');
             const displayCount = Math.min(currentRoommatesList.length, ROOMMATE_PAGE_SIZE);
             const activeSliceCount = getCurrentSliceCount() || displayCount;
 
@@ -778,11 +1077,6 @@
                 footerEl.textContent = isShowingRoommatesGrid
                     ? t.photoFooterRoommatesFmt(activeSliceCount)
                     : t.photoFooterSingle;
-            }
-            if (modeLabelEl) {
-                modeLabelEl.textContent = isShowingRoommatesGrid
-                    ? t.btnShowSingle
-                    : t.btnShowQuadFmt(displayCount);
             }
         }
 
@@ -792,8 +1086,8 @@
 
             const total = currentRoommatesList.length;
             if (total === 0) {
-                quadEl.className = 'w-full h-full grid grid-cols-1 grid-rows-1 gap-1.5 p-1 bg-slate-200/45';
-                quadEl.innerHTML = `<div class="flex items-center justify-center text-[11px] font-bold text-slate-400">${translations[currentLang].emptyRoom}</div>`;
+                quadEl.className = 'w-full h-full grid grid-cols-1 grid-rows-1 gap-1.5 p-1 bg-white/25';
+                quadEl.innerHTML = `<div class="flex items-center justify-center text-[11px] font-bold text-slate-500">${translations[currentLang].emptyRoom}</div>`;
                 return;
             }
 
@@ -804,11 +1098,11 @@
             const count = slice.length;
 
             if (count === 1) {
-                quadEl.className = 'w-full h-full grid grid-cols-1 grid-rows-1 gap-1.5 p-1 bg-slate-200/45';
+                quadEl.className = 'w-full h-full grid grid-cols-1 grid-rows-1 gap-1.5 p-1 bg-white/25';
             } else if (count === 2) {
-                quadEl.className = 'w-full h-full grid grid-cols-2 grid-rows-1 gap-1.5 p-1 bg-slate-200/45';
+                quadEl.className = 'w-full h-full grid grid-cols-2 grid-rows-1 gap-1.5 p-1 bg-white/25';
             } else {
-                quadEl.className = 'w-full h-full grid grid-cols-2 grid-rows-2 gap-1.5 p-1 bg-slate-200/45';
+                quadEl.className = 'w-full h-full grid grid-cols-2 grid-rows-2 gap-1.5 p-1 bg-white/25';
             }
 
             quadEl.innerHTML = slice.map((m, idx) => {
@@ -824,11 +1118,11 @@
 
                 return `
                     <div onclick="focusEmployeeFromQuad('${safeCard}')" class="${spanClass} quad-tile-3d relative rounded-xl overflow-hidden flex flex-col cursor-pointer group">
-                        <div class="flex-1 min-h-0 w-full overflow-hidden bg-slate-100/90 relative flex items-center justify-center">
+                        <div class="flex-1 min-h-0 w-full overflow-hidden bg-white/40 relative flex items-center justify-center">
                             <img src="${photo}" alt="${m.name || ''}" onclick="event.stopPropagation(); zoomPhoto('${photo}')" onerror="this.onerror=null; this.src='https://via.placeholder.com/300';" class="w-full h-full ${imgFitClass} object-top group-hover:scale-105 transition">
-                            ${dotHtml ? `<span class="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-white/95 flex items-center justify-center shadow">${dotHtml}</span>` : ''}
+                            ${dotHtml ? `<span class="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-white/90 flex items-center justify-center shadow">${dotHtml}</span>` : ''}
                         </div>
-                        <div class="px-1.5 py-0.5 bg-white/95 border-t border-slate-100 flex items-center justify-between gap-1 text-[10px] leading-tight shrink-0">
+                        <div class="px-1.5 py-0.5 bg-white/75 border-t border-white/60 flex items-center justify-between gap-1 text-[10px] leading-tight shrink-0">
                             <span class="font-bold text-slate-800 truncate">${m.name || m.cardNo || ''}</span>
                             <span class="font-mono font-bold text-emerald-700 shrink-0">${m.cardNo || ''}</span>
                         </div>
@@ -836,7 +1130,7 @@
                 `;
             }).join('');
 
-            updatePhotoFooterAndToggleLabel();
+            updatePhotoFooterLabel();
         }
 
         function showRoommatesQuadView() {
@@ -873,17 +1167,7 @@
             const singleEl = document.getElementById('single-photo-view');
             singleEl.classList.remove('hidden');
             singleEl.classList.add('flex');
-            updatePhotoFooterAndToggleLabel();
-        }
-
-        function togglePhotoDisplayMode() {
-            if (!currentRoommatesList.length) return;
-            if (isShowingRoommatesGrid) {
-                clearRoommateTimers();
-                showSinglePhotoView(false);
-            } else {
-                showRoommatesQuadView();
-            }
+            updatePhotoFooterLabel();
         }
 
         function focusEmployeeFromQuad(cardNo) {
@@ -897,10 +1181,8 @@
             clearRoommateTimers();
             showSinglePhotoView(false);
 
-            const toggleBtn = document.getElementById('btn-toggle-photo-mode');
             if (!roomNo) {
                 currentRoommatesList = [];
-                if (toggleBtn) toggleBtn.classList.add('hidden');
                 return;
             }
 
@@ -913,13 +1195,10 @@
             currentRoommatesList = searchedFirst ? [searchedFirst, ...others] : sameRoomActive;
 
             if (currentRoommatesList.length > 0) {
-                if (toggleBtn) toggleBtn.classList.remove('hidden');
-                updatePhotoFooterAndToggleLabel();
+                updatePhotoFooterLabel();
                 roommateSwitchTimeout = setTimeout(() => {
                     showRoommatesQuadView();
                 }, ROOMMATE_SWITCH_DELAY_MS);
-            } else {
-                if (toggleBtn) toggleBtn.classList.add('hidden');
             }
         }
 
@@ -1038,6 +1317,8 @@
         }
 
         function switchTab(tabId) {
+            currentTab = tabId;
+            syncBulbState();
             hideKeyboard();
             document.querySelectorAll('.app-section').forEach(s => s.classList.add('hidden'));
             document.querySelectorAll('.nav-btn').forEach(b => {
@@ -1274,12 +1555,25 @@
             document.getElementById('lang-label').innerText = currentLang === 'my' ? "မြန်မာ / ไทย" : "ไทย / မြန်မာ";
             document.getElementById('ad-toggle-label').innerText = isTickerVisible ? t.adHide : t.adShow;
             document.getElementById('page-title').innerText = t.pageTitle;
+            const splashTitle = document.getElementById('splash-system-title');
+            if (splashTitle) splashTitle.textContent = t.pageTitle;
+            const splashStatus = document.getElementById('splash-status-text');
+            if (splashStatus && !hasExitedSplash) splashStatus.textContent = t.splashLoading;
+
+            const flyMy = document.getElementById('fly-lbl-my');
+            const flyKh = document.getElementById('fly-lbl-kh');
+            const flyLa = document.getElementById('fly-lbl-la');
+            if (flyMy) flyMy.textContent = t.natMyanmar;
+            if (flyKh) flyKh.textContent = t.natCambodia;
+            if (flyLa) flyLa.textContent = t.natLaos;
+
             document.getElementById('nav-check').innerText = t.navCheck;
             document.getElementById('nav-rooms').innerText = t.navRooms;
             document.getElementById('nav-active').innerText = t.navActive;
             document.getElementById('nav-resigned').innerText = t.navResigned;
 
-            document.getElementById('txt-section-search').innerHTML = `<i class="fa-solid fa-address-card text-emerald-600"></i><span>${t.sectionSearch}</span>`;
+            const isCheckLit = (currentTab === 'check') ? 'bulb-is-lit' : '';
+            document.getElementById('txt-section-search').innerHTML = `<span id="bulb-check" class="bulb-glow-wrap ${isCheckLit}"><i class="fa-solid fa-lightbulb text-base bulb-icon-glow"></i></span><span>${t.sectionSearch}</span>`;
             document.getElementById('lbl-card').innerText = t.lblCard;
             document.getElementById('card-no').placeholder = t.lblCardPlaceholder;
             document.getElementById('lbl-name').innerText = t.lblName;
@@ -1287,15 +1581,15 @@
             document.getElementById('lbl-dept').innerText = t.lblDept;
             document.getElementById('lbl-pakan').innerText = t.lblPakan;
 
-            updatePhotoFooterAndToggleLabel();
+            updatePhotoFooterLabel();
             if (isShowingRoommatesGrid) {
                 renderRoommatesQuadPage();
             }
 
-            document.getElementById('txt-grid-title').innerHTML = `<i class="fa-solid fa-table-cells text-emerald-600"></i><span>${t.gridTitle}</span>`;
+            document.getElementById('txt-grid-title').innerHTML = `<span id="bulb-rooms" class="bulb-glow-wrap !w-8 !h-8"><i class="fa-solid fa-lightbulb text-sm bulb-icon-glow"></i></span><span>${t.gridTitle}</span>`;
             document.getElementById('tab-OTHER').innerText = t.tabOther;
 
-            document.getElementById('txt-active-table').innerHTML = `<i class="fa-solid fa-users text-emerald-600"></i> <span>${t.activeTable}</span>`;
+            document.getElementById('txt-active-table').innerHTML = `<span id="bulb-active" class="bulb-glow-wrap !w-8 !h-8"><i class="fa-solid fa-lightbulb text-sm bulb-icon-glow"></i></span> <span>${t.activeTable}</span>`;
             const activeFilterInput = document.getElementById('active-filter-input');
             if (activeFilterInput) activeFilterInput.placeholder = t.activeFilterPlaceholder;
             const activeFilterHint = document.getElementById('active-filter-hint');
@@ -1318,7 +1612,7 @@
             if (copyAttTxt) copyAttTxt.textContent = t.btnCopyAtt;
             if (resetAttTxt) resetAttTxt.textContent = t.btnResetAtt;
 
-            document.getElementById('txt-resigned-table').innerHTML = `<i class="fa-solid fa-user-xmark text-rose-500"></i> <span>${t.resignedTable}</span>`;
+            document.getElementById('txt-resigned-table').innerHTML = `<span id="bulb-resigned" class="bulb-glow-wrap !w-8 !h-8"><i class="fa-solid fa-lightbulb text-sm bulb-icon-glow"></i></span> <span>${t.resignedTable}</span>`;
 
             document.getElementById('th-r-photo').innerText = t.thPhoto;
             document.getElementById('th-r-card').innerText = t.thCard;
@@ -1350,6 +1644,7 @@
             });
 
             document.getElementById('bottom-marquee-text').innerText = getActiveAnnouncement();
+            syncBulbState();
         }
 
         async function loadData() {
@@ -1376,7 +1671,11 @@
                 if (!document.getElementById('section-active').classList.contains('hidden')) {
                     renderActiveTable();
                 }
-            } catch (e) { console.error(e); }
+                completeSplashAndEnterApp();
+            } catch (e) {
+                console.error(e);
+                completeSplashAndEnterApp();
+            }
         }
 
         function checkIsResigned(r) {
@@ -1441,7 +1740,7 @@
             const listEl = document.getElementById('modal-room-members-list');
             const t = translations[currentLang];
 
-            titleEl.innerHTML = `<i class="fa-solid fa-door-open text-emerald-600"></i> <span>${t.modalRoomDetails} (${roomNo})</span>`;
+            titleEl.innerHTML = `<span class="bulb-glow-wrap !w-8 !h-8"><i class="fa-solid fa-lightbulb text-sm bulb-icon-glow"></i></span> <span>${t.modalRoomDetails} (${roomNo})</span>`;
 
             const members = residents.filter(r => !checkIsResigned(r) && String(r.roomNo || '').trim().toLowerCase() === roomNo.trim().toLowerCase());
 
@@ -1502,9 +1801,6 @@
             roommatePageIndex = 0;
             showSinglePhotoView(false);
 
-            const toggleBtn = document.getElementById('btn-toggle-photo-mode');
-            if (toggleBtn) toggleBtn.classList.add('hidden');
-
             document.getElementById('person-name').value = '';
             document.getElementById('thai-name').value = '';
             document.getElementById('department').value = '';
@@ -1554,7 +1850,7 @@
                         const isGirl = isFemaleRecord(m);
                         const gTag = isGirl ? 'ญ' : 'ช';
                         return `
-                            <div onclick="openRoomModal('${found.roomNo}')" class="px-2 py-1.5 rounded-xl flex justify-between items-center text-[11px] hover:bg-white/80 cursor-pointer ${String(m.cardNo).trim() === cardNoInput ? 'bg-white font-bold shadow-sm' : ''}">
+                            <div onclick="openRoomModal('${found.roomNo}')" class="px-2 py-1.5 rounded-xl flex justify-between items-center text-[11px] hover:bg-white/70 cursor-pointer ${String(m.cardNo).trim() === cardNoInput ? 'bg-white/75 font-bold shadow-sm' : ''}">
                                 <span>${m.cardNo || ''} ${m.name || ''}</span>
                                 <span class="font-bold ${isGirl ? 'text-pink-600' : 'text-blue-600'}">${gTag}</span>
                             </div>
@@ -1566,8 +1862,6 @@
                     clearRoommateTimers();
                     currentRoommatesList = [];
                     showSinglePhotoView(false);
-                    const toggleBtn = document.getElementById('btn-toggle-photo-mode');
-                    if (toggleBtn) toggleBtn.classList.add('hidden');
 
                     document.getElementById('preview-room-title').innerText = 'ROOM';
                     document.getElementById('preview-room-members').innerHTML = '';
@@ -1692,7 +1986,7 @@
                         const nat = getNationality(m);
                         const dotColor = nat === 'Myanmar' ? 'bg-emerald-500' : (nat === 'Cambodia' ? 'bg-amber-500' : (nat === 'Laos' ? 'bg-purple-500' : 'bg-slate-500'));
                         return `
-                            <div class="px-2 py-1 rounded-xl flex justify-between items-center text-[11px] hover:bg-white/80" title="${nat}">
+                            <div class="px-2 py-1 rounded-xl flex justify-between items-center text-[11px] hover:bg-white/70" title="${nat}">
                                 <span class="truncate font-semibold text-slate-800 flex items-center gap-1">
                                     <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
                                     ${m.cardNo || ''} ${m.name || ''}
@@ -1703,7 +1997,7 @@
                     }).join('');
                 } else {
                     let emptyText = currentLang === 'th' ? "- ห้องว่าง -" : "- အခန်းလွတ် -";
-                    membersHTML = `<div class="text-center text-[11px] text-slate-400 py-2">${emptyText}</div>`;
+                    membersHTML = `<div class="text-center text-[11px] text-slate-500 py-2">${emptyText}</div>`;
                 }
 
                 card.innerHTML = `
@@ -1711,7 +2005,7 @@
                         <div onclick="openRoomModal('${roomName}')" class="neu-pill text-slate-900 font-black text-center py-1.5 text-sm rounded-2xl tracking-wider cursor-pointer mb-1">
                             ${roomName}
                         </div>
-                        <div class="divide-y divide-slate-200/50 min-h-[50px] cursor-pointer" onclick="openRoomModal('${roomName}')">
+                        <div class="divide-y divide-white/50 min-h-[50px] cursor-pointer" onclick="openRoomModal('${roomName}')">
                             ${membersHTML}
                         </div>
                     </div>
@@ -1739,7 +2033,7 @@
             updateAttendanceSummary(filteredList);
 
             if (filteredList.length === 0) {
-                gridEl.innerHTML = `<div class="col-span-full text-center py-10 text-sm font-bold text-slate-400">${t.noActiveMatches}</div>`;
+                gridEl.innerHTML = `<div class="col-span-full text-center py-10 text-sm font-bold text-slate-500">${t.noActiveMatches}</div>`;
                 return;
             }
 
@@ -1749,10 +2043,10 @@
                 const safeCard = rawCard.replace(/'/g, "\\'");
                 const safety = getSafetyMatch(r);
                 const dotHtml = safety
-                    ? `<span title="${safety.name || ''}" class="absolute top-1.5 right-1.5 w-3 h-3 rounded-full border border-black/25 bg-white/95 flex items-center justify-center shadow"><span class="w-2 h-2 rounded-full" style="background-color:${safety.hex}"></span></span>`
+                    ? `<span title="${safety.name || ''}" class="absolute top-1.5 right-1.5 w-3 h-3 rounded-full border border-black/25 bg-white/90 flex items-center justify-center shadow"><span class="w-2 h-2 rounded-full" style="background-color:${safety.hex}"></span></span>`
                     : '';
                 const roomTag = r.roomNo
-                    ? `<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50/90 px-1.5 py-0.5 rounded-md truncate max-w-[68px]">${r.roomNo}</span>`
+                    ? `<span class="text-[10px] font-bold text-emerald-800 bg-white/75 px-1.5 py-0.5 rounded-md truncate max-w-[68px]">${r.roomNo}</span>`
                     : '';
 
                 const attStatus = meetingAttendance[rawCard] || '';
@@ -1762,14 +2056,14 @@
 
                 const presentBtnClass = attStatus === 'present'
                     ? 'bg-emerald-600 text-white shadow-inner'
-                    : 'neu-pill text-emerald-700';
+                    : 'neu-pill text-emerald-800';
                 const absentBtnClass = attStatus === 'absent'
                     ? 'bg-rose-600 text-white shadow-inner'
                     : 'neu-pill text-rose-600';
 
                 return `
                     <div class="gallery-card-3d ${cardStatusClass} rounded-2xl p-2 flex flex-col items-center group">
-                        <div onclick="openEmployeeInCheckTab('${safeCard}')" class="w-full aspect-square rounded-xl overflow-hidden bg-slate-100/90 relative flex items-center justify-center border border-slate-200/60 cursor-pointer">
+                        <div onclick="openEmployeeInCheckTab('${safeCard}')" class="w-full aspect-square rounded-xl overflow-hidden bg-white/45 relative flex items-center justify-center border border-white/70 cursor-pointer">
                             <img src="${photo}" alt="${r.name || r.cardNo || ''}" onclick="event.stopPropagation(); zoomPhoto('${photo}')" onerror="this.onerror=null; this.src='https://via.placeholder.com/300';" class="w-full h-full object-cover object-top group-hover:scale-105 transition">
                             ${dotHtml}
                         </div>
@@ -1778,7 +2072,7 @@
                             ${roomTag}
                         </div>
                         <div onclick="openEmployeeInCheckTab('${safeCard}')" class="w-full text-[11px] font-bold text-slate-600 truncate px-0.5 cursor-pointer">${r.name || r.thaiName || ''}</div>
-                        <div class="w-full pt-1.5 mt-1 border-t border-slate-200/70 grid grid-cols-2 gap-1">
+                        <div class="w-full pt-1.5 mt-1 border-t border-white/60 grid grid-cols-2 gap-1">
                             <button type="button" onclick="event.stopPropagation(); setAttendanceMark('${safeCard}', 'present')" class="${presentBtnClass} py-1 rounded-lg text-[10px] font-extrabold flex items-center justify-center gap-0.5 transition">
                                 <i class="fa-solid fa-check"></i><span>${t.btnMarkPresent}</span>
                             </button>
@@ -1808,13 +2102,13 @@
                     if (nat === 'Other') natText = t.natOther;
 
                     tbody.innerHTML += `
-                        <tr class="hover:bg-white/50 transition">
+                        <tr class="hover:bg-white/40 transition">
                             <td class="p-3"><img src="${photo}" onclick="zoomPhoto('${photo}')" class="w-12 h-12 rounded-full object-cover object-top border-2 border-white shadow-md cursor-pointer hover:scale-105 transition" title="${t.zoomInstruction}" onerror="this.onerror=null; this.src='https://via.placeholder.com/300';"></td>
                             <td class="p-3 font-mono font-bold text-rose-600">${r.cardNo || ''}</td>
                             <td class="p-3 font-semibold text-slate-700">${r.name || ''} <br><span class="text-xs text-rose-600">${r.thaiName || ''}</span></td>
-                            <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold shadow-sm ${isGirl ? 'bg-pink-100 text-pink-800' : 'bg-blue-100 text-blue-800'}">${genderTxt}</span></td>
+                            <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold shadow-sm ${isGirl ? 'bg-pink-100/90 text-pink-800' : 'bg-blue-100/90 text-blue-800'}">${genderTxt}</span></td>
                             <td class="p-3 font-semibold text-rose-600">${r.department || ''}</td>
-                            <td class="p-3 font-bold text-slate-600">${r.roomNo || '-'} <span class="text-[10px] text-slate-400">(${natText})</span></td>
+                            <td class="p-3 font-bold text-slate-600">${r.roomNo || '-'} <span class="text-[10px] text-slate-500">(${natText})</span></td>
                         </tr>
                     `;
                 }
